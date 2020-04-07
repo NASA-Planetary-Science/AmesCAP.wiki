@@ -51,13 +51,25 @@ To uninstall the Ames Analysis pipeline, run: `pip uninstall amesgcm`
 
 # TUTORIAL:
 
-The data from the Legacy GCM is archived every 1.5 hours and packaged in chunks of 10 sols (1 sol = 1 martian days). Chunks of data are referenced by their solar longitude or "_Ls_", which  is 0° at the vernal equinox (beginning of Northern spring), 90° during the summer solstice, 180° at the autumnal equinox, and 270° during winter solstice. To download a 30-sols chunk starting at the beginning at the the martian year (Ls =0) to (Ls=15), navigate to a place you would like to store the data and run :
+The data from the Legacy GCM is archived every 1.5 hours (i.e 16 times a day) and packaged in chunks of 10 sols (1 sol = 1 martian days). Chunks of data are referenced by their solar longitude or "_Ls_", which  is 0° at the vernal equinox (beginning of Northern spring), 90° during the summer solstice, 180° at the autumnal equinox, and 270° during winter solstice. To download a 30-sols chunk starting at the beginning at the the martian year (Ls =0 to Ls=15), navigate to a place you would like to store the data and run :
 
 `MarsPull.py --help`
 
 `MarsPull.py --ls 0 15`
 
-This will download 3 LegacyGCM_Ls000***.nc files, each ~30MB each.
+This will download 3 LegacyGCM_Ls000***.nc raw outputs, each ~30MB each.
 
-We can use the **--inspect** command of MarsPlot.py to peak into the content for the files:
+We can use the **--inspect** command of MarsPlot.py to peak into the content for one of the RAW outputs:
 
+`MarsPlot.py -i LegacyGCM_Ls000_Ls004.nc`
+
+We note the characteristic structure for the raw outputs with 10 days ('_time_') , and 16 time of day ('_ntod_'). For analysis purposes, it is useful to reformat the raw output into different formats:
+
+* **fixed**: static fields (e.g surface albedo, topography)
+* **average**: 5 days average
+* **daily** : continuous time series
+* **diurn** : 5 days average for each time of the day 
+
+This files are created using the _MarsFiles_ utility than handles conversions from the Legacy format to FV3 format:
+`MarsFiles.py -h`
+`MarsFiles.py LegacyGCM_Ls*`
