@@ -30,7 +30,7 @@ Now activate the virtual environment with:
 `source amesGCM3.7/bin/activate`
 
 Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously point to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
-## Direct install:
+## Installing the pipeline:
 From **inside** the virtual environment, run: 
 
 `pip install git+https://github.com/alex-kling/amesgcm.git`
@@ -91,7 +91,7 @@ And check the new content for one of the file with:
 
 `MarsPlot.py -i 00000.fixed.nc`
 
-Moving forward with the postprocessing pipeline, it is the user's choice to process with individual sets of files (00000, 00010, and 00020 files in our example), or merge those files at one.  
+Moving forward with the postprocessing pipeline, it is the user's choice to proceed with individual sets of files (00000, 00010, and 00020 files in our example), or merge those files at one.  
 All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input, and keeping separate files can be strategic when memory computer memory is limited (the **daily** files remain 280MB each and there are 67 of those in one Mars year).
 
 Since we are working with 5 days average, which are relatively small, we can use the **--combine** option of _MarsFiles_ to merge the them together:
@@ -101,3 +101,18 @@ Since we are working with 5 days average, which are relatively small, we can use
 `MarsFiles.py *fixed.nc -c`
 
 ## File processing
+When provided with no arguments, the variable utility _MarsVars.py_ , has the same functionality as _MarsPlot.py -i_ and displays the content for the file:
+
+`MarsVars.py 00000.atmos_average.nc`
+
+To see what _MarVars_ we can check the `--help` option
+`MarsVars.py -h`
+
+For example, to compute the atmospheric density (rho) from the vertical grid (pk, bk), surface pressure (ps) and air temperature (temp), run:
+
+`MarsVars.py 00000.atmos_average.nc --add rho`
+
+Check that a new variable was added to the file with running _MarsVars_ with no argument:
+
+`MarsVars.py 00000.atmos_average.nc`
+
