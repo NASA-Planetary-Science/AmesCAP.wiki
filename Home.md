@@ -44,7 +44,7 @@ The Ames Analysis pipeline will automatically add command-line  **Mars*****  too
 
  `source ~/.bash_profile`
 
-## Jumping in & out of, and permanently remove the analysis pipeline :
+## Temporarily enable/disable, and permanently remove the pipeline
 To use the analysis packages run:
 
 `source amesGCM3.7/bin/activate`
@@ -55,9 +55,9 @@ You can check that the tools are installed properly with:
 
 [DO SOME WORK]
 
-`deactivate`
+To exit the Ames Analysis pipeline, use `deactivate`
 
-To uninstall the Ames Analysis pipeline, run: `pip uninstall amesgcm` **from** the virtual environment.
+To permanently remove the amesgcm pipeline, run: `pip uninstall amesgcm` **from** the virtual environment.
 
 # TUTORIAL:
 ## Download raw Legacy GCM outputs
@@ -112,11 +112,11 @@ When provided with no arguments, the variable utility _MarsVars.py_ , has the sa
 To see what _MarVars_ can do, check the `--help` option
 `MarsVars.py -h`
 
-For example, to compute the atmospheric density (rho) from the vertical grid (pk, bk), surface pressure (ps) and air temperature (temp), run:
+For example, to compute the atmospheric density (rho) from the vertical grid data (pk, bk), surface pressure (ps) and air temperature (temp), run:
 
 `MarsVars.py 00000.atmos_average.nc -add rho`
 
-Check that a new variable was added to the file with running _MarsVars_ with no argument:
+Check that a new variable was added to the file by running again _MarsVars_ with no argument:
 
 `MarsVars.py 00000.atmos_average.nc`
 
