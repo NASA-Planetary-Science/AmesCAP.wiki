@@ -106,14 +106,19 @@ When provided with no arguments, the variable utility _MarsVars.py_ , has the sa
 
 `MarsVars.py 00000.atmos_average.nc`
 
-To see what _MarVars_ we can check the `--help` option
+To see what _MarVars_ can do, check the `--help` option
 `MarsVars.py -h`
 
 For example, to compute the atmospheric density (rho) from the vertical grid (pk, bk), surface pressure (ps) and air temperature (temp), run:
 
-`MarsVars.py 00000.atmos_average.nc --add rho`
+`MarsVars.py 00000.atmos_average.nc -add rho`
 
 Check that a new variable was added to the file with running _MarsVars_ with no argument:
 
 `MarsVars.py 00000.atmos_average.nc`
 
+Similarly, we will perform a column integration for the water vapor (vap_mass) with **-colint**. At the same time, we will  remove the dust (dst_num) and water ice (ice_num) particles **numbers** variables which we are not planning to use in this analysis (this will free some memory). 
+
+`MarsVars.py 00000.atmos_average.nc -colint vap_mass -rm ice_num dst_num`
+
+Similary, we observed that a new variable "colint_vap_mass" was added to the file. while "ice_num" and "dst_num" have disappeared.
