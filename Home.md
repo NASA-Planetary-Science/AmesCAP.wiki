@@ -133,16 +133,12 @@ The Ames GCM uses a pressure coordinate in the vertical, which means that a same
 
 `MarsInterp.py  00000.atmos_average.nc -t pstd`
 
-We observe (`MarsPlot.py -i 00000.atmos_average_pstd.nc`) that the pressure level axis "pfull" (formerly 24 layers) has disappeared and was replaced by a standard pressure "pstd". Also, the shape for the 3-dimensional variables are different and reflect the new shape of "pstd"
+We observe with `MarsPlot.py -i 00000.atmos_average_pstd.nc` that the pressure level axis "pfull" (formerly 24 layers) has disappeared and was replaced by a standard pressure "pstd". Also, the shape for the 3-dimensional variables are different and reflect the new shape of "pstd"
 
 ## Plotting the results with MarsPlot:
+While you may use the software of your choice to visualize the results (e.g. Matlab, IDL), a utility is provided to easily create figures and assemble multi-panel plots from an input template.
 
-While you may use the software of your choice to visualize the results (e.g. Matlab, IDL), a utility is provided to easily create figures and assemble multi-panel plots from an input template. See the outputs of `MarsPlot.py -h` for more information. To generate a template in the current directory use:
-
-`MarsPlot.py --template`
-
-and open the file _Custom.in_ with a text editor  (you can rename the file if you want).
-**Quick Tip:** select "Python"  as the language (in place of "plain text") then working from a text editor (gedit, atom ...) to enable syntax-highlighting of key words. If you are using the **vim** editor, you can add the following lines to your **~/.vimrc**:_ to recognize "Custom.in' as using Python' syntax. 
+**Quick Tip:** _MarsPlot_ uses text files with a '_.in_' extension as input files. Select "Python"  as the language (in place of "plain text") then editing the file from text editor (gedit, atom ...) to enable syntax-highlighting of key words. If you are using the **vim** editor, add the following lines to your **~/.vimrc**:_ to recognize "Custom.in' as using Python' syntax. 
 
 `syntax on`
 
@@ -152,5 +148,53 @@ and open the file _Custom.in_ with a text editor  (you can rename the file if yo
 
 _Close the file and run:_ `source ~/.vimrc `
 
+To generate a template in the current directory use:
 
+`MarsPlot.py --template`
+
+and open the file _Custom.in_ with a text editor  (you can rename the file to _something.in_ if you want).
+
+
+ See the outputs of `MarsPlot.py -h` for more information. 
+This will run the requested analysis on the **last** set of output files present in the directory (e.g \verb+XXXXX.atmos_average.nc+).
+
+To run the analysis over a single specific data file or a range of files, use the **--date**  options.
+`MarsPlot Custom.in -d 0`
+
+A file \verb+Diagnostic.pdf + will be generated in the current directory with the requested plots. Use a pdf viewer to inspect the file with: \\
+\verb+ evince Diagnostic.pdf + \\
+
+When dimensions are omitted (set to `None`, MarsPlot will make educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output:
+
+`[----------]  0 % (2D_lon_lat :fixed.zsurf)`
+`[#####-----] 50 % (2D_lat_press :atmos_average.ucomp, Ls= (MY 7) 245.78, zonal avg)`
+`[##########]100 % (Done)`
+
+
+By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behaviour (when debugging), use the  \verb+ --debug + flag. 
+Instructions for additional commands are listed at the beginning of \verb+Custom.in+ Note the use of the brackets "\verb+ [ ]+" for variable operations,  "\verb+{ }+" to overwrite the default dimensions, and  the possibility of adding an unlimited amount of simulations to the \verb+<<<<< Simulations >>>>>+ block. Finally, in order to access data in a specific file  use the 
+\verb+XXXXX.fileN.var+ syntax, \verb+XXXXX +being the sol number (e.g "03335", optional),  \verb+file + being the file type (e.g "\verb+atmos_average_plevs+"), \verb+N + being the simulation number (e.g "2" if using a different simulation, optional), and \verb+var +the requested variable (e.g "\verb+ucomp+" for the zonal winds).
+
+
+Custom.in has two types of plots enabled by default (`Plot 2D lon X lat = True`)
+HOLD ON
+<<<<<<<<<<<<<<| Plot 2D lon X lat = True |>>>>>>>>>>>>>
+Title          = None
+Main Variable  = fixed.zsurf
+Cmin, Cmax     = None
+Ls 0-360       = None
+Level [Pa]     = None
+2nd Variable   = None
+Axis Options  : lon = [None,None] | lat = [None,None] | cmap = jet 
+
+<<<<<<<<<<<<<<| Plot 2D lat X press = True |>>>>>>>>>>>>>
+Title          = None
+Main Variable  = atmos_average.ucomp
+Cmin, Cmax     = None
+Ls 0-360       = None
+Lon +/-180     = None
+2nd Variable   = None
+Axis Options  : Lat = [None,None] | level[Pa] = [None,None] | cmap = jet 
+
+HOLD OFF
 
