@@ -156,22 +156,28 @@ To generate a template in the current directory use:
 
 and open the file _Custom.in_ with a text editor  (you can rename the file to _something.in_ if you want).
 
-The _Custom.in_  template has two demo plots enabled by default after the header: `<<<| Plot 2D lon X lat = True |>>>>` which is a longitude/latitude contour plot and `<<<| Plot 2D lat X press = True |>>>`, which is a latitudinal cross section. These are encompassed in a `HOLD ON [...]HOLD OFF` block which tells _MarsPlot_ to place the two graphs on a same page. `fixed.zsurf` means to plot for topography 'zsurf' from the '*fixed.nc' file.  Dimensions like `Ls 0-360`  and `Level [Pa]` are irrelevant for the static file so we leave them to `None` but we can set the color range to +/- 8000 meter using `Cmin, Cmax  = -10000,10000`
+The _Custom.in_  template has two demo plots enabled by default after the header: 
+`<<<| Plot 2D lon X lat = True |>>>>` which is a longitude/latitude contour plot and 
+`<<<| Plot 2D lat X press = True |>>>`, which is a latitudinal cross section. These are encompassed in a `HOLD ON [...]HOLD OFF` block, which tells _MarsPlot_ to place the two graphs on a same page. `fixed.zsurf` means to plot for topography 'zsurf' from the '*fixed.nc' file.  Dimensions like `Ls 0-360`  and `Level [Pa]` are irrelevant for the static file so we leave them to `None` but we can set the color range to +/- 8000 meter using `Cmin, Cmax  = -10000,10000`
 
-Similarly for the cross-sections plot, `atmos_average.ucomp` refers to the zonal wind 'ucomp' from the '*atmos_average.nc' file. We can leave the `Ls 0-360 = None` to use the default time (for the time dimension, it is the last time step, as detailed in the header of the file). 
+Similarly for the cross-sections plot, `atmos_average.ucomp` refers to the zonal wind variable 'ucomp' from the '*atmos_average.nc' file. We can leave the `Ls 0-360 = None` to use the default setting for the time dimension (for the time, it is the last time step), but we set `Lon +/-180 = 20` to get the latitudinal cross section at 20°E (for the longitude dimension, it is an average across all longitudes which is not suitable to the un-intepolated _atmos_average.nc_ file).
+
+We can feed the edited template back to _MarsPlot_ with: 
+
+`MarsPlot.py Custom.in`
+
+A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with 
+
+`open Diagnostic.pdf` (`evince Diagnostic.pdf` on Linux)
+
+By default `MarsPlot.py Custom.in` runs the requested analysis on the **last** set of output files present in the directory (identified by **XXXXX.fixed.nc**) but to run the analysis over a single specific data file or a range of files, use the **--date**  options:
+
+`MarsPlot.py Custom.in -d 0`
 
 
-By will run the requested analysis on the **last** set of output files present in the directory (e.g \verb+XXXXX.atmos_average.nc+).
-
-To run the analysis over a single specific data file or a range of files, use the **--date**  options.
-`MarsPlot Custom.in -d 0`
 
 
 
-
-
-A file \verb+Diagnostic.pdf + will be generated in the current directory with the requested plots. Use a pdf viewer to inspect the file with: \\
-\verb+ evince Diagnostic.pdf + \\
 
 When dimensions are omitted (set to `None`, MarsPlot will make educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output:
 
