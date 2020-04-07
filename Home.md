@@ -14,14 +14,22 @@ _/Users/username/anaconda3_
 * requests (for downloading Data from the MCMC Portal)
 
 The Ames Analysis Pipeline will automatically install required packages in a self-contained virtual environment but if you want to install basic packages like netCDF4 for your own coding projects, it is easy to do: 
-If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use: `pip install netCDF4`. It pip points to somewhere else (e.g an old python2 pip executable in _/usr/local/bin/pip_), use full path: `/Users/username/anaconda3/bin/pip install netCDF4`
-If you have downloaded the Anaconda distribution , it already ships with the numpy and matplotlib packages.
+If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
+
+`pip install netCDF4`. 
+
+If pip points to somewhere else (e.g an old python2 pip executable in _/usr/local/bin/pip_), use full path: `/Users/username/anaconda3/bin/pip install netCDF4`
+If you have downloaded the Anaconda distribution , it already ships with the numpy and matplotlib packages so there is no need to install those.
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3.7_ to remind ourselves that it shares the same structure that the core python it is derived from (e.g _amesGCM3.7/bin_ _amesGCM3.7/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
+
 `python3.7 -m venv --system-site-packages `
+
 Now activate the virtual environment with:
+
 `source amesGCM3.7/bin/activate`
-Inside the virtual environment, the _python3_, _pip_ commands unambiguously points to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
+
+Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously point to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
 ## Direct install:
 From **inside** the virtual environment, run: 
 
@@ -35,7 +43,7 @@ The Ames Analysis pipeline will automatically add command-line  **Mars*****  too
 
  `source ~/.bash_profile`
 
-## Jumping in & out, and deleting the Ames analysis pipeline :
+## Jumping in & out of, and permanently remove the analysis pipeline :
 To use the analysis packages run:
 
 `source amesGCM3.7/bin/activate`
@@ -51,8 +59,8 @@ You can check that the tools are installed properly with:
 To uninstall the Ames Analysis pipeline, run: `pip uninstall amesgcm` **from** the virtual environment.
 
 # TUTORIAL:
-
-The data from the Legacy GCM is archived every 1.5 hours (i.e 16 times a day) and packaged in chunks of 10 sols (1 sol = 1 martian days). Chunks of data are referenced by their solar longitude or "_Ls_", which  is 0° at the vernal equinox (beginning of Northern spring), 90° during the summer solstice, 180° at the autumnal equinox, and 270° during winter solstice. To download a 30-sols chunk starting at the beginning at the the martian year (Ls =0 to Ls=15), navigate to a place you would like to store the data and run :
+## Download and convert raw Legacy GCM outputs
+The data from the Legacy GCM is archived every 1.5 hours (i.e 16 times a day) and packaged in chunks of 10 sols (1 sol = 1 martian days). Files are available for download on the MCMC Data portal at : [https://data.nas.nasa.gov/legacygcm/data_legacygcm.php](https://data.nas.nasa.gov/legacygcm/data_legacygcm.php), and referenced by their solar longitude or "_Ls_", which  is 0° at the vernal equinox (beginning of Northern spring), 90° during the summer solstice, 180° at the autumnal equinox, and 270° during winter solstice. To download a 30-sols chunk starting at the beginning at the the martian year (Ls =0 to Ls=15), navigate to a place you would like to store the data and run :
 
 `MarsPull.py --help`
 
@@ -83,8 +91,13 @@ And check the new content for one of the file with:
 
 `MarsPlot.py -i 00000.fixed.nc`
 
- Moving forward with the postprocessing pipeline, it is the user's choice to process with individual sets of files (00000, 00010, and 00020 10-day chunks in our example), or merge those files at one.  
-All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input and keeping separate files can can be strategic when memory allocation is limited (the **daily** remains 280MB each )
+Moving forward with the postprocessing pipeline, it is the user's choice to process with individual sets of files (00000, 00010, and 00020 files in our example), or merge those files at one.  
+All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input, and keeping separate files can be strategic when memory computer memory is limited (the **daily** files remain 280MB each and there are 67 of those in one Mars year).
 
-We can use the **--inspect** command of MarsPlot.py
+Since we are working with 5 days average, which are relatively small, we can use the **--combine** option of _MarsFiles_ to merge the them together:
+
 `MarsFiles.py *atmos_average.nc -c`
+
+`MarsFiles.py *fixed.nc -c`
+
+## File processing
