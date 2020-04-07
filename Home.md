@@ -60,7 +60,7 @@ You can check that the tools are installed properly with:
 To uninstall the Ames Analysis pipeline, run: `pip uninstall amesgcm` **from** the virtual environment.
 
 # TUTORIAL:
-## Download and convert raw Legacy GCM outputs
+## Download raw Legacy GCM outputs
 The data from the Legacy GCM is archived every 1.5 hours (i.e 16 times a day) and packaged in chunks of 10 sols (1 sol = 1 martian days). Files are available for download on the MCMC Data portal at : [https://data.nas.nasa.gov/legacygcm/data_legacygcm.php](https://data.nas.nasa.gov/legacygcm/data_legacygcm.php), and referenced by their solar longitude or "_Ls_", which  is 0° at the vernal equinox (beginning of Northern spring), 90° during the summer solstice, 180° at the autumnal equinox, and 270° during winter solstice. To download a 30-sols chunk starting at the beginning at the the martian year (Ls =0 to Ls=15), navigate to a place you would like to store the data and run :
 
 `MarsPull.py --help`
@@ -73,7 +73,10 @@ We can use the **--inspect** command of MarsPlot.py to peak into the content for
 
 `MarsPlot.py -i LegacyGCM_Ls000_Ls004.nc`
 
-Note the characteristic structure for the Legacy GCM raw outputs with 10 days chunks ('_time_') , and 16 time of day ('_ntod_'). For analysis purposes, it is useful to reformat the raw output into different formats:
+Note the characteristic structure for the Legacy GCM raw outputs with 10 days chunks ('_time_') , and 16 time of day ('_ntod_'). 
+
+## File format conversion
+For analysis purposes, it is useful to reformat the raw output into different formats:
 
 * **fixed**:   static fields (e.g surface albedo, topography)
 * **average**: 5 days averages
@@ -101,7 +104,7 @@ Since we are working with 5 days average, which are relatively small, we can use
 
 `MarsFiles.py *fixed.nc -c`
 
-## File processing
+## Variable operations
 When provided with no arguments, the variable utility _MarsVars.py_ , has the same functionality as _MarsPlot.py -i_ and displays the content for the file:
 
 `MarsVars.py 00000.atmos_average.nc`
@@ -117,8 +120,11 @@ Check that a new variable was added to the file with running _MarsVars_ with no 
 
 `MarsVars.py 00000.atmos_average.nc`
 
-Similarly, we will perform a column integration for the water vapor (vap_mass) with **-colint**. At the same time, we will  remove the dust (dst_num) and water ice (ice_num) particles **numbers** variables which we are not planning to use in this analysis (this will free some memory). 
+Similarly, we will perform a column integration for the water vapor (vap_mass) with **-colint**. At the same time, we will  remove the dust (dst_num) and water ice (ice_num) **particles numbers** variables, which we are not planning to use in this analysis (this will free some memory). 
 
 `MarsVars.py 00000.atmos_average.nc -colint vap_mass -rm ice_num dst_num`
 
-Similary, we observed that a new variable "colint_vap_mass" was added to the file. while "ice_num" and "dst_num" have disappeared.
+Similarly, we observed that a new variable "colint_vap_mass" was added to the file. while "ice_num" and "dst_num" have disappeared.
+
+## Pressure interpolation
+The Ames GCM uses pressure coordinates in the vertical, which means that warmer atmospheric column may extends 
