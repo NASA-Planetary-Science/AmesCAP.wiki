@@ -2,24 +2,25 @@ This is the Ames Analysis Pipeline.
 
 # INSTALLATION:
 ##  Requirements
-* Python 3: You can use Python if it is installed on your laptop (`python3 --version`) If you don't have one available, you can download the latest version of the Anaconda distribution  [here](https://www.anaconda.com/distribution/#download-section) and install it **locally** from a terminal with:
+* Python 3: You can use Python if it is installed on your computer (`python3 --version`) If you don't have one available, you can download the latest version of the Anaconda distribution  [here](https://www.anaconda.com/distribution/#download-section) and install it **locally** from a terminal with:
  
 `chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh `   
 `./Anaconda3-2020.02-MacOSX-x86_64.sh`
+
 Read (ENTER) and accept (yes) the terms. The default installation name in our home directory:
 _/Users/username/anaconda3_
-* numpy
-* matplotlib
-* netCDF4 Python
-* requests (for downloading Data from the MCMC Portal)
+* numpy (array operations)
+* matplotlib (plotting library)
+* netCDF4 Python (handling of netcdf files)
+* requests (for downloading data from the MCMC Portal)
 
-The Ames Analysis Pipeline will automatically install required packages in a self-contained virtual environment but if you want to install basic packages like netCDF4 for your own coding projects, it is easy to do: 
+The Ames Analysis Pipeline will automatically install required packages in a self-contained virtual environment but if you prefer to permanently install packages like netCDF4 for your own coding projects, it is easy to do: 
 If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
 
 `pip install netCDF4`. 
 
-If pip points to somewhere else (e.g an old python2 pip executable in _/usr/local/bin/pip_), use full path: `/Users/username/anaconda3/bin/pip install netCDF4`
-If you have downloaded the Anaconda distribution , it already ships with the numpy and matplotlib packages so there is no need to install those.
+If `which pip` points to somewhere else (e.g an old python2 pip executable in _/usr/local/bin/pip_), use full path: `/Users/username/anaconda3/bin/pip install netCDF4`
+If you have downloaded the Anaconda distribution , it already ships with the _numpy_ and the _matplotlib_ packages so there is no need to install those.
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3.7_ to remind ourselves that it shares the same structure that the core python it is derived from (e.g _amesGCM3.7/bin_ _amesGCM3.7/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
