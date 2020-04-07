@@ -150,16 +150,25 @@ _Close the file and run:_ `source ~/.vimrc `
 
 To generate a template in the current directory use:
 
+`MarsPlot.py -h`
+
 `MarsPlot.py --template`
 
 and open the file _Custom.in_ with a text editor  (you can rename the file to _something.in_ if you want).
 
+The _Custom.in_  template has two demo plots enabled by default after the header: `<<<| Plot 2D lon X lat = True |>>>>` which is a longitude/latitude contour plot and `<<<| Plot 2D lat X press = True |>>>`, which is a latitudinal cross section. These are encompassed in a `HOLD ON [...]HOLD OFF` block which tells _MarsPlot_ to place the two graphs on a same page. `fixed.zsurf` means to plot for topography 'zsurf' from the '*fixed.nc' file.  Dimensions like `Ls 0-360`  and `Level [Pa]` are irrelevant for the static file so we leave them to `None` but we can set the color range to +/- 8000 meter using `Cmin, Cmax  = -10000,10000`
 
- See the outputs of `MarsPlot.py -h` for more information. 
-This will run the requested analysis on the **last** set of output files present in the directory (e.g \verb+XXXXX.atmos_average.nc+).
+Similarly for the cross-sections plot, `atmos_average.ucomp` refers to the zonal wind 'ucomp' from the '*atmos_average.nc' file. We can leave the `Ls 0-360 = None` to use the default time (for the time dimension, it is the last time step, as detailed in the header of the file). 
+
+
+By will run the requested analysis on the **last** set of output files present in the directory (e.g \verb+XXXXX.atmos_average.nc+).
 
 To run the analysis over a single specific data file or a range of files, use the **--date**  options.
 `MarsPlot Custom.in -d 0`
+
+
+
+
 
 A file \verb+Diagnostic.pdf + will be generated in the current directory with the requested plots. Use a pdf viewer to inspect the file with: \\
 \verb+ evince Diagnostic.pdf + \\
@@ -167,34 +176,15 @@ A file \verb+Diagnostic.pdf + will be generated in the current directory with th
 When dimensions are omitted (set to `None`, MarsPlot will make educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output:
 
 `[----------]  0 % (2D_lon_lat :fixed.zsurf)`
+
 `[#####-----] 50 % (2D_lat_press :atmos_average.ucomp, Ls= (MY 7) 245.78, zonal avg)`
+
 `[##########]100 % (Done)`
 
 
-By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behaviour (when debugging), use the  \verb+ --debug + flag. 
+By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behavior (when debugging), use the   **--debug**. 
 Instructions for additional commands are listed at the beginning of \verb+Custom.in+ Note the use of the brackets "\verb+ [ ]+" for variable operations,  "\verb+{ }+" to overwrite the default dimensions, and  the possibility of adding an unlimited amount of simulations to the \verb+<<<<< Simulations >>>>>+ block. Finally, in order to access data in a specific file  use the 
 \verb+XXXXX.fileN.var+ syntax, \verb+XXXXX +being the sol number (e.g "03335", optional),  \verb+file + being the file type (e.g "\verb+atmos_average_plevs+"), \verb+N + being the simulation number (e.g "2" if using a different simulation, optional), and \verb+var +the requested variable (e.g "\verb+ucomp+" for the zonal winds).
 
 
-Custom.in has two types of plots enabled by default (`Plot 2D lon X lat = True`)
-HOLD ON
-<<<<<<<<<<<<<<| Plot 2D lon X lat = True |>>>>>>>>>>>>>
-Title          = None
-Main Variable  = fixed.zsurf
-Cmin, Cmax     = None
-Ls 0-360       = None
-Level [Pa]     = None
-2nd Variable   = None
-Axis Options  : lon = [None,None] | lat = [None,None] | cmap = jet 
-
-<<<<<<<<<<<<<<| Plot 2D lat X press = True |>>>>>>>>>>>>>
-Title          = None
-Main Variable  = atmos_average.ucomp
-Cmin, Cmax     = None
-Ls 0-360       = None
-Lon +/-180     = None
-2nd Variable   = None
-Axis Options  : Lat = [None,None] | level[Pa] = [None,None] | cmap = jet 
-
-HOLD OFF
 
