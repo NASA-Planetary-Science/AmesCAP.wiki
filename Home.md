@@ -58,22 +58,33 @@ The data from the Legacy GCM is archived every 1.5 hours (i.e 16 times a day) an
 
 `MarsPull.py --ls 0 15`
 
-This will download 3 LegacyGCM_Ls000***.nc raw outputs, each ~30MB each.
+This will download three LegacyGCM_Ls000***.nc raw outputs, each ~280MB each.
 
 We can use the **--inspect** command of MarsPlot.py to peak into the content for one of the RAW outputs:
 
 `MarsPlot.py -i LegacyGCM_Ls000_Ls004.nc`
 
-We note the characteristic structure for the raw outputs with 10 days ('_time_') , and 16 time of day ('_ntod_'). For analysis purposes, it is useful to reformat the raw output into different formats:
+Note the characteristic structure for the Legacy GCM raw outputs with 10 days chunks ('_time_') , and 16 time of day ('_ntod_'). For analysis purposes, it is useful to reformat the raw output into different formats:
 
 * **fixed**:   static fields (e.g surface albedo, topography)
-* **average**: 5 days average of the variables
+* **average**: 5 days averages
 * **daily** : continuous time series
 * **diurn** : 5 days average for each time of the day 
 
-All these files can be created using the _MarsFiles_ utility than handles conversions from the Legacy format to FV3 format. To create the _fixed_ and _average_ files, use:
+All these files can be created using the _MarsFiles_ utility, than handles conversions from the Legacy format to this new (FV3) format. To create _fixed_ and _average_ files for each of the 10 days output from the Legacy GCM, run:
+
 `MarsFiles.py -h`
+
 `MarsFiles.py LegacyGCM_Ls* -fv3 fixed average`
+
+And check the new content for one of the file with:
+
+`MarsPlot.py -i 00000.atmos_average.nc`
+
+`MarsPlot.py -i 00000.fixed.nc`
+
+ Moving forward with the postprocessing pipeline, it is the user's choice to process with individual sets of files (00000, 00010, and 00020 10-day chunks in our example), or merge those files at one.  
+All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input and keeping separate files can can be strategic when memory allocation is limited (the **daily** remains 280MB each )
 
 We can use the **--inspect** command of MarsPlot.py
 `MarsFiles.py *atmos_average.nc -c`
