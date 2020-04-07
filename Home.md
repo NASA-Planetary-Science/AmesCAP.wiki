@@ -43,11 +43,12 @@ To use the analysis packages run:
 You can check that the tools are installed properly with:
 
 `Mars***.py --help` (or `Mars***.py -h` for short)
+
 [DO SOME WORK]
 
 `deactivate`
 
-To uninstall the Ames Analysis pipeline, run: `pip uninstall amesgcm`
+To uninstall the Ames Analysis pipeline, run: `pip uninstall amesgcm` **from** the virtual environment.
 
 # TUTORIAL:
 
@@ -65,11 +66,14 @@ We can use the **--inspect** command of MarsPlot.py to peak into the content for
 
 We note the characteristic structure for the raw outputs with 10 days ('_time_') , and 16 time of day ('_ntod_'). For analysis purposes, it is useful to reformat the raw output into different formats:
 
-* **fixed**: static fields (e.g surface albedo, topography)
-* **average**: 5 days average
+* **fixed**:   static fields (e.g surface albedo, topography)
+* **average**: 5 days average of the variables
 * **daily** : continuous time series
 * **diurn** : 5 days average for each time of the day 
 
-This files are created using the _MarsFiles_ utility than handles conversions from the Legacy format to FV3 format:
+All these files can be created using the _MarsFiles_ utility than handles conversions from the Legacy format to FV3 format. To create the _fixed_ and _average_ files, use:
 `MarsFiles.py -h`
-`MarsFiles.py LegacyGCM_Ls*`
+`MarsFiles.py LegacyGCM_Ls* -fv3 fixed average`
+
+We can use the **--inspect** command of MarsPlot.py
+`MarsFiles.py *atmos_average.nc -c`
