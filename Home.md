@@ -3,10 +3,10 @@ This is the Ames Analysis Pipeline.
 # INSTALLATION:
 ##  Requirements
 * Python 3: You can use Python if it is installed on your computer (`python3 --version`) If you don't have one available, you can download the latest version of the Anaconda distribution  [here](https://www.anaconda.com/distribution/#download-section) and install it **locally** from a terminal with:
- 
-`chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh `   
-`./Anaconda3-2020.02-MacOSX-x86_64.sh`
-
+```
+chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh   
+./Anaconda3-2020.02-MacOSX-x86_64.sh
+```
 Read (ENTER) and accept (yes) the terms. The default installation name in our home directory:
 _/Users/username/anaconda3_
 * numpy (array operations)
@@ -62,11 +62,10 @@ To permanently remove the amesgcm pipeline, run: `pip uninstall amesgcm` **from*
 # TUTORIAL:
 ## Download raw Legacy GCM outputs
 The data from the Legacy GCM is archived every 1.5 hours (i.e 16 times a day) and packaged in chunks of 10 sols (1 sol = 1 martian days). Files are available for download on the MCMC Data portal at : [https://data.nas.nasa.gov/legacygcm/data_legacygcm.php](https://data.nas.nasa.gov/legacygcm/data_legacygcm.php), and referenced by their solar longitude or "_Ls_", which  is 0° at the vernal equinox (beginning of Northern spring), 90° during the summer solstice, 180° at the autumnal equinox, and 270° during winter solstice. To download a 30-sols chunk starting at the beginning at the the martian year (Ls =0 to Ls=15), navigate to a place you would like to store the data and run :
-
-`MarsPull.py --help`
-
-`MarsPull.py --ls 0 15`
-
+```
+MarsPull.py --help
+MarsPull.py --ls 0 15
+```
 This will download three LegacyGCM_Ls000***.nc raw outputs, each ~280MB each.
 
 We can use the **--inspect** command of MarsPlot.py to peak into the content for one of the RAW outputs:
@@ -84,26 +83,24 @@ For analysis purposes, it is useful to reformat the raw output into different fo
 * **diurn** : 5 days average for each time of the day 
 
 All these files can be created using the _MarsFiles_ utility, than handles conversions from the Legacy format to this new (FV3) format. To create _fixed_ and _average_ files for each of the 10 days output from the Legacy GCM, run:
-
-`MarsFiles.py -h`
-
-`MarsFiles.py LegacyGCM_Ls* -fv3 fixed average`
-
+```
+MarsFiles.py -h
+MarsFiles.py LegacyGCM_Ls* -fv3 fixed average
+```
 And check the new content for one of the file with:
-
-`MarsPlot.py -i 00000.atmos_average.nc`
-
-`MarsPlot.py -i 00000.fixed.nc`
-
+```
+MarsPlot.py -i 00000.atmos_average.nc
+MarsPlot.py -i 00000.fixed.nc
+```
 Moving forward with the postprocessing pipeline, it is the user's choice to proceed with individual sets of files (00000, 00010, and 00020 files in our example), or merge those files at one.  
 All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input, and keeping separate files can be strategic when memory computer memory is limited (the **daily** files remain 280MB each and there are 67 of those in one Mars year).
 
 Since we are working with 5 days average, which are relatively small, we can use the **--combine** option of _MarsFiles_ to merge the them together:
 
-`MarsFiles.py *atmos_average.nc -c`
-
-`MarsFiles.py *fixed.nc -c`
-
+```
+MarsFiles.py *atmos_average.nc -c
+MarsFiles.py *fixed.nc -c
+```
 ## Variable operations
 When provided with no arguments, the variable utility _MarsVars.py_ , has the same functionality as _MarsPlot.py -i_ and displays the content for the file:
 
@@ -129,24 +126,22 @@ Similarly, we observed that a new variable "colint_vap_mass" was added to the fi
 ## Pressure interpolation
 The Ames GCM uses a pressure coordinate in the vertical, which means that a same atmospheric layer will be located at different geometric heights (and pressure levels) between the atmospheric columns. Before we do any zonal averaging, it is therefore necessary to interpolate the data in all the columns to a same standard pressure. This operation is done with the _MarsInterp_ utility using **--type pstd** options: 
 
-`MarsInterp.py -h `
-
-`MarsInterp.py  00000.atmos_average.nc -t pstd`
-
+```
+MarsInterp.py -h 
+MarsInterp.py  00000.atmos_average.nc -t pstd
+```
 We observe with `MarsPlot.py -i 00000.atmos_average_pstd.nc` that the pressure level axis "pfull" (formerly 24 layers) has disappeared and was replaced by a standard pressure "pstd". Also, the shape for the 3-dimensional variables are different and reflect the new shape of "pstd"
 
 ## Plotting the results with MarsPlot:
 While you may use the software of your choice to visualize the results (e.g. Matlab, IDL), a utility is provided to easily create figures and assemble multi-panel plots from an input template.
 
 **Quick Tip:** _MarsPlot_ uses text files with a '_.in_' extension as input files. Select "Python"  as the language (in place of "plain text") then editing the file from text editor (gedit, atom ...) to enable syntax-highlighting of key words. If you are using the **vim** editor, add the following lines to your **~/.vimrc**:_ to recognize "Custom.in' as using Python' syntax. 
-
-`syntax on`
-
-`colorscheme default`
-
-`au BufReadPost *.in  set syntax=python`
-
-_Close the file and run:_ `source ~/.vimrc `
+```
+syntax on
+colorscheme default
+au BufReadPost *.in  set syntax=python
+```
+_Close the file and run:_ `source ~/.vimrc`
 
 To generate a template in the current directory use:
 
@@ -157,18 +152,38 @@ To generate a template in the current directory use:
 and open the file _Custom.in_ with a text editor  (you can rename the file to _something.in_ if you want).
 
 The _Custom.in_  template has two demo plots enabled by default after the header: 
-`<<<| Plot 2D lon X lat = True |>>>>` which is a longitude/latitude contour plot and 
-`<<<| Plot 2D lat X press = True |>>>`, which is a latitudinal cross section. These are encompassed in a `HOLD ON [...]HOLD OFF` block, which tells _MarsPlot_ to place the two graphs on a same page. `fixed.zsurf` means to plot for topography 'zsurf' from the '*fixed.nc' file.  Dimensions like `Ls 0-360`  and `Level [Pa]` are irrelevant for the static file so we leave them to `None` but we can set the color range to +/- 8000 meter using `Cmin, Cmax  = -10000,10000`
+`<<<| Plot 2D lon X lat = True |>>>` which is a longitude/latitude contour plot and 
+`<<<| Plot 2D lat X press = True |>>>`, which is a latitudinal cross section. These are encompassed in a `HOLD ON [...]HOLD OFF` block, which tells _MarsPlot_ to place the two graphs on a same page. `fixed.zsurf` means to plot for topography 'zsurf' from the '*fixed.nc' file.  Dimensions like `Ls 0-360`  and `Level [Pa]` are irrelevant for the static file so we leave them to `None`. When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output. Howver we can set the color range to +/- 8000 meter using `Cmin, Cmax  = -10000,10000`
 
-Similarly for the cross-sections plot, `atmos_average.ucomp` refers to the zonal wind variable 'ucomp' from the '*atmos_average.nc' file. We can leave the `Ls 0-360 = None` to use the default setting for the time dimension (for the time, it is the last time step), but we set `Lon +/-180 = 20` to get the latitudinal cross section at 20°E (for the longitude dimension, it is an average across all longitudes which is not suitable to the un-intepolated _atmos_average.nc_ file).
+Similarly for the cross-sections plot, `atmos_average.ucomp` refers to the zonal wind variable 'ucomp' from the '*atmos_average.nc' file. We can leave the `Ls 0-360 = None` to use the default setting for the time dimension (for the time, it is the last time step), but we set `Lon +/-180 = 20` to get the closest latitudinal cross section available to 20°E (for the default setting for the longitude dimension is an average across all longitudes, which is not suitable to the unintepolated _atmos_average.nc_ file). 
 
-We can feed the edited template back to _MarsPlot_ with: 
+Feed the edited template back to _MarsPlot_ with: 
 
 `MarsPlot.py Custom.in`
+
+```
+'[----------]  0 % (2D_lon_lat :fixed.zsurf)
+[#####-----] 50 % (2D_lat_press :atmos_average.ucomp, Ls= (MY 1) 13.61, lon=18.0)
+[##########]100 % (Done)
+```
+
 
 A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with 
 
 `open Diagnostic.pdf` (`evince Diagnostic.pdf` on Linux)
+
+You can try to add a new figure by duplicating  the  entire `<<<| Plot 2D lat X press = True |>>>` below the `HOLD ON [...]HOLD OFF` block. This time,  we compute the  zonally-averaged (`Lon +/-180 = all`)and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd). Note that we change the color map and adjust the axis with the `Axis Options`:
+ 
+```
+<<<<<<<<<<<<<<| Plot 2D lat X press = True |>>>>>>>>>>>>>
+Title          = None
+Main Variable  = atmos_average_pstd.dst_mass
+Cmin, Cmax     = None
+Ls 0-360       = 0.,10
+Lon +/-180     = all
+2nd Variable   = None
+Axis Options  : Lat = [None,None] | level[Pa] = [1e3,0.1] | cmap = Wistia
+```
 
 By default `MarsPlot.py Custom.in` runs the requested analysis on the **last** set of output files present in the directory (identified by **XXXXX.fixed.nc**) but to run the analysis over a single specific data file or a range of files, use the **--date**  options:
 
@@ -179,13 +194,6 @@ By default `MarsPlot.py Custom.in` runs the requested analysis on the **last** s
 
 
 
-When dimensions are omitted (set to `None`, MarsPlot will make educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output:
-
-`[----------]  0 % (2D_lon_lat :fixed.zsurf)`
-
-`[#####-----] 50 % (2D_lat_press :atmos_average.ucomp, Ls= (MY 7) 245.78, zonal avg)`
-
-`[##########]100 % (Done)`
 
 
 By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behavior (when debugging), use the   **--debug**. 
