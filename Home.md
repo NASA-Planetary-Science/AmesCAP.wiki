@@ -23,7 +23,7 @@ If you have downloaded the Anaconda distribution , it already ships with the num
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3.7_ to remind ourselves that it shares the same structure that the core python it is derived from (e.g _amesGCM3.7/bin_ _amesGCM3.7/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
-`python3.7 -m venv --system-site-packages `
+`python3.7 -m venv --system-site-packages amesGCM3.7`
 
 Now activate the virtual environment with:
 
