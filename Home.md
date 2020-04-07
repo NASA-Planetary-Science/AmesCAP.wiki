@@ -1,8 +1,7 @@
 This is the Ames Analysis Pipeline.
 
-# INSTALLATION
-
-# Requirements
+# INSTALLATION:
+##  Requirements
 * Python 3: You can use Python if it is installed on your laptop (`python3 --version`) If you don't have one available, you can download the latest version of the Anaconda distribution  [here](https://www.anaconda.com/distribution/#download-section) and install it **locally** from a terminal with:
  
 `chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh `   
@@ -14,7 +13,34 @@ _/Users/username/anaconda3_
 * netCDF4 Python
 * requests (for downloading Data from the MCMC Portal)
 
-If you have downloaded the Anaconda distribution , it already ships with the numpy, matplotlib packages.
-The Ames Analysis Pipeline will be set-up in a self-contained virtual environment and automatically install required packages but you may want to install netCDF4 
-If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use: `pip install netCDF4`. It pip points to somewhere else (e.g _/usr/local/bin/pip_), use full path: `/Users/username/anaconda3/bin/pip install netCDF4`
+The Ames Analysis Pipeline will automatically install required packages in a self-contained virtual environment but if you want to install basic packages like netCDF4 for your own coding projects, it is easy to do: 
+If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use: `pip install netCDF4`. It pip points to somewhere else (e.g an old python2 pip executable in _/usr/local/bin/pip_), use full path: `/Users/username/anaconda3/bin/pip install netCDF4`
+If you have downloaded the Anaconda distribution , it already ships with the numpy and matplotlib packages.
+## Creation of a virtual environment:
+We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3.7_ to remind ourselves that it shares the same structure that the core python it is derived from (e.g _amesGCM3.7/bin_ _amesGCM3.7/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
+`python3.7 -m venv --system-site-packages `
+Now activate the virtual environment with:
+`source amesGCM3.7/bin/activate`
+Inside the virtual environment, the _python3_, _pip_ commands unambiguously points to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
+## Direct install:
+From **inside** the virtual environment, run: 
+`pip install git+https://github.com/alex-kling/amesgcm.git`
 
+_Note that is is also possible to install the packages from a packaged .zip archive:_ 
+_Download an untar the archive anywhere (e.g in our Downloads directory), run_ 
+`cd amesgcm-master` _and then_ `pip install .`
+
+The Ames Analysis pipeline will automatically add command-line  **Mars*****  tools to your prompt.  To make sure the path are set-up properly actualize your.cshrc or bash_profile:
+
+ `source ~/.bash_profile`
+
+# UTILIZATION:
+To use the analysis packages run:
+
+`source amesGCM3.7/bin/activate`
+
+[DO SOME WORK]
+
+`deactivate`
+
+To uninstall the Ames Analysis pipeline, run: `pip uninstall amesgcm`
