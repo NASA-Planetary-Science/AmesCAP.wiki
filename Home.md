@@ -19,10 +19,10 @@ If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
 
 `pip install netCDF4`. 
 
-If `which pip` points to somewhere else (e.g an old python2 pip executable in _/usr/local/bin/pip_), use full path: `/Users/username/anaconda3/bin/pip install netCDF4`
+If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use full path: `/Users/username/anaconda3/bin/pip install netCDF4`
 If you have downloaded the Anaconda distribution , it already ships with the _numpy_ and the _matplotlib_ packages so there is no need to install those.
 ## Creation of a virtual environment:
-We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3.7_ to remind ourselves that it shares the same structure that the core python it is derived from (e.g _amesGCM3.7/bin_ _amesGCM3.7/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
+We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3.7_ to remind ourselves that it shares the same structure that the core python it is derived from (e.g. _amesGCM3.7/bin_ _amesGCM3.7/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
 `python3.7 -m venv --system-site-packages amesGCM3.7`
 
@@ -37,7 +37,7 @@ From **inside** the virtual environment, run:
 `pip install git+https://github.com/alex-kling/amesgcm.git`
 
 _Note that is is also possible to install the packages from a packaged .zip archive:_ 
-_Download an untar the archive anywhere (e.g in our Downloads directory), run_ 
+_Download an untar the archive anywhere (e.g. in our Downloads directory), run_ 
 `cd amesgcm-master` _and then_ `pip install .`
 
 The Ames Analysis pipeline will automatically add command-line  **Mars*****  tools to your prompt.  To make sure the paths are set-up properly, open a new terminal or actualize your.cshrc/bash_profile with:
@@ -78,7 +78,7 @@ Note the characteristic structure for the Legacy GCM raw outputs with 10 days ch
 ## File format conversion
 For analysis purposes, it is useful to reformat the raw output into different formats:
 
-* **fixed**:   static fields (e.g surface albedo, topography)
+* **fixed**:   static fields (e.g. surface albedo, topography)
 * **average**: 5 days averages
 * **daily** : continuous time series
 * **diurn** : 5 days average for each time of the day 
@@ -127,4 +127,30 @@ Similarly, we will perform a column integration for the water vapor (vap_mass) w
 Similarly, we observed that a new variable "colint_vap_mass" was added to the file. while "ice_num" and "dst_num" have disappeared.
 
 ## Pressure interpolation
-The Ames GCM uses pressure coordinates in the vertical, which means that warmer atmospheric column may extends 
+The Ames GCM uses a pressure coordinate in the vertical, which means that a same atmospheric layer will be located at different geometric heights (and pressure levels) between the atmospheric columns. Before we do any zonal averaging, it is therefore necessary to interpolate the data in all the columns to a same standard pressure. This operation is done with the _MarsInterp_ utility using **--type pstd** options: 
+
+`MarsInterp.py -h `
+
+`MarsInterp.py  00000.atmos_average.nc -t pstd`
+
+We observe (`MarsPlot.py -i 00000.atmos_average_pstd.nc`) that the pressure level axis "pfull" (formerly 24 layers) has disappeared and was replaced by a standard pressure "pstd". Also, the shape for the 3-dimensional variables are different and reflect the new shape of "pstd"
+
+## Plotting the results with MarsPlot:
+
+While you may use the software of your choice to visualize the results (e.g. Matlab, IDL), a utility is provided to easily create figures and assemble multi-panel plots from an input template. See the outputs of `MarsPlot.py -h` for more information. To generate a template in the current directory use:
+
+`MarsPlot.py --template`
+
+and open the file _Custom.in_ with a text editor  (you can rename the file if you want).
+**Quick Tip:** select "Python"  as the language (in place of "plain text") then working from a text editor (gedit, atom ...) to enable syntax-highlighting of key words. If you are using the **vim** editor, you can add the following lines to your **~/.vimrc**:_ to recognize "Custom.in' as using Python' syntax. 
+
+`syntax on`
+
+`colorscheme default`
+
+`au BufReadPost *.in  set syntax=python`
+
+_Close the file and run:_ `source ~/.vimrc `
+
+
+
