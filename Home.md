@@ -24,23 +24,40 @@ Now activate the virtual environment with:
 Inside the virtual environment, the _python3_, _pip_ commands unambiguously points to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
 ## Direct install:
 From **inside** the virtual environment, run: 
+
 `pip install git+https://github.com/alex-kling/amesgcm.git`
 
 _Note that is is also possible to install the packages from a packaged .zip archive:_ 
 _Download an untar the archive anywhere (e.g in our Downloads directory), run_ 
 `cd amesgcm-master` _and then_ `pip install .`
 
-The Ames Analysis pipeline will automatically add command-line  **Mars*****  tools to your prompt.  To make sure the path are set-up properly actualize your.cshrc or bash_profile:
+The Ames Analysis pipeline will automatically add command-line  **Mars*****  tools to your prompt.  To make sure the path are set-up properly actualize your.cshrc/bash_profile, or open a new terminal:
 
  `source ~/.bash_profile`
 
-# UTILIZATION:
+## Jumping in & out, and deleting the Ames analysis pipeline :
 To use the analysis packages run:
 
 `source amesGCM3.7/bin/activate`
 
+You can check that the tools are installed properly with:
+
+`Mars***.py --help` (or `Mars***.py -h` for short)
 [DO SOME WORK]
 
 `deactivate`
 
 To uninstall the Ames Analysis pipeline, run: `pip uninstall amesgcm`
+
+# TUTORIAL:
+
+The data from the Legacy GCM is archived every 1.5 hours and packaged in chunks of 10 sols (1 sol = 1 martian days). Chunks of data are referenced by their solar longitude or "_Ls_", which  is 0° at the vernal equinox (beginning of Northern spring), 90° during the summer solstice, 180° at the autumnal equinox, and 270° during winter solstice. To download a 30-sols chunk starting at the beginning at the the martian year (Ls =0) to (Ls=15), navigate to a place you would like to store the data and run :
+
+`MarsPull.py --help`
+
+`MarsPull.py --ls 0 15`
+
+This will download 3 LegacyGCM_Ls000***.nc files, each ~30MB each.
+
+We can use the **--inspect** command of MarsPlot.py to peak into the content for the files:
+
