@@ -10,8 +10,7 @@ The analysis pipeline is entirely written in pure Python, which is an intuitive 
 chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh   
 ./Anaconda3-2020.02-MacOSX-x86_64.sh
 ```
-Read (ENTER) and accept (yes) the terms. The default installation path is in your home directory:
-_/Users/username/anaconda3_ which works well. We also need the following Python packages:
+Read (ENTER) and accept (yes) the terms. You can modify the default installation directory if you would like, for example _/Users/username/anaconda3_ works well. We also need the following Python packages:
 * numpy (array operations)
 * matplotlib (plotting library)
 * netCDF4 Python (handling of netcdf files)
