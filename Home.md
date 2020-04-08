@@ -53,7 +53,7 @@ To make sure the paths to the executables are correctly set in your terminal, ex
 ## Temporarily enable/disable, and permanently remove the pipeline
 To use the analysis packages run:
 
-`source amesGCM3.7/bin/activate`     (or `.../activate.csh`)
+`source amesGCM3.7/bin/activate`     (`source amesGCM3.7/bin/activate.csh` in bash)
 
 You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. Check the documentation for any of the executable with:
 
