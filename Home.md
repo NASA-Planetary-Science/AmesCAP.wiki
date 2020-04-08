@@ -21,7 +21,7 @@ If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
 
 `pip install netCDF4`. 
 
-If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use full path: `/Users/username/anaconda3/bin/pip install netCDF4`
+If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use the full path: `/Users/username/anaconda3/bin/pip install netCDF4`
 If you have downloaded the Anaconda distribution , it already ships with the _numpy_ and the _matplotlib_ packages so there is no need to install those.
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3.7_ to remind ourselves that it shares the same structure that the core python it is derived from (e.g. _amesGCM3.7/bin_ _amesGCM3.7/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
