@@ -16,7 +16,7 @@ _/Users/username/anaconda3_ which works well. We also need the following Python 
 * netCDF4 Python (handling of netcdf files)
 * requests (for downloading data from the MCMC Portal)
 
-The Ames Analysis Pipeline will automatically install required packages in a self-contained **virtual environment** but if you prefer to permanently install packages like netCDF4 for your own coding projects, it is easy to do: 
+The Ames Analysis Pipeline will automatically install required packages in a self-contained **virtual environment** but if you prefer to permanently install packages like [netCDF4](https://unidata.github.io/netcdf4-python/netCDF4/index.html) for your own coding projects, it is easy to do: 
 If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
 
 `pip install netCDF4`. 
