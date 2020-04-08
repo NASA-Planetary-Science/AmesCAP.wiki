@@ -42,9 +42,7 @@ _Note that is is also possible to install the packages from a packaged .zip arch
 _Download an untar the archive anywhere (e.g. in our Downloads directory), run_ 
 `cd amesgcm-master` _and then_ `pip install .`
 
-The Ames Analysis pipeline will automatically add command-line  **Mars*****  tools to your prompt.  To make sure the paths are set-up properly, open a new terminal or actualize your.cshrc/bash_profile with:
-
- `source ~/.bash_profile`
+The Ames Analysis pipeline will automatically add command-line  **Mars*****  tools to your prompt.  To make sure the paths are set-up properly, open a new terminal or actualize your.cshrc/bash_profile with `source ~/.bash_profile` (You will need to source the activation file once again).
 
 ## Temporarily enable/disable, and permanently remove the pipeline
 To use the analysis packages run:
