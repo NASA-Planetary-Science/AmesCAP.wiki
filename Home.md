@@ -1,4 +1,4 @@
-This is the Ames Analysis Pipeline.
+Welcome to the NASA Ames Analysis Pipeline.
 
 # INSTALLATION:
 ##  Requirements
