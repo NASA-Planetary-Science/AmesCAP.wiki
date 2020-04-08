@@ -36,7 +36,6 @@ Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously 
 ## Installing the pipeline:
 From **inside** the virtual environment, run: 
 ```
-pip install netCDF4
 pip install git+https://github.com/alex-kling/amesgcm.git
 ```
 
