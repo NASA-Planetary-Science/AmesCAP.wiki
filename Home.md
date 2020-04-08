@@ -50,8 +50,9 @@ To make sure the paths to the executables are correctly set in your terminal, ex
 
 `deactivate`
 
-## Temporarily enable/disable, and permanently remove the pipeline
-To use the analysis packages run:
+This complete the one-time installation of the Ames analysis pipeline.
+## Use, upgrade, and remove the pipeline
+Every time you want to use the analysis pipeline from a new terminal session, simply run:
 
 `source amesGCM3.7/bin/activate`            (`source amesGCM3.7/bin/activate.csh` in **csh/tcsh**)
 
@@ -61,7 +62,15 @@ You can check that the tools are installed properly by typing `Mars` and hit the
 
 After you are done with your work, you can exit the analysis pipeline with `deactivate`
 
-To permanently remove the amesgcm pipeline, run: `pip uninstall amesgcm` **from inside ** the virtual environment. It is also safe to delete the entire _amesGCM3.7_ directory, this will not affect your Python distribution. 
+To upgrade the pipeline, activate the virtual environment as shown above and run :
+
+_pip install git+https://github.com/alex-kling/amesgcm.git --upgrade_
+
+To permanently remove the amesgcm pipeline, activate the virtual environment and run : 
+
+`pip uninstall amesgcm` 
+
+It is also safe to delete the entire _amesGCM3.7_ directory as this will not affect your Python distribution. 
 
 # TUTORIAL:
 ## Download raw Legacy GCM outputs
