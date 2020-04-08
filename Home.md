@@ -61,7 +61,7 @@ You can check that the tools are installed properly by typing `Mars` and hit the
 
 After you are done with your work, you can exit the analysis pipeline with `deactivate`
 
-To permanently remove the amesgcm pipeline, run: `pip uninstall amesgcm` **from** the virtual environment.
+To permanently remove the amesgcm pipeline, run: `pip uninstall amesgcm` **from inside ** the virtual environment.
 
 # TUTORIAL:
 ## Download raw Legacy GCM outputs
