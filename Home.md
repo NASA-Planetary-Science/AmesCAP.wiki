@@ -95,7 +95,7 @@ MarsPlot.py -i 00000.fixed.nc
 Moving forward with the postprocessing pipeline, it is the user's choice to proceed with individual sets of files (00000, 00010, and 00020 files in our example), or merge those files at one.  
 All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input, and keeping separate files can be strategic when memory computer memory is limited (the **daily** files remain 280MB each and there are 67 of those in one Mars year).
 
-Since we are working with 5 days average, which are relatively small, we can use the **--combine** option of _MarsFiles_ to merge the them together:
+Since we are working with 5 days average, which are relatively small, we can use the **--combine** option of _MarsFiles_ to merge them together:
 
 ```
 MarsFiles.py *atmos_average.nc -c
@@ -155,14 +155,14 @@ The _Custom.in_  template has two demo plots enabled by default after the header
 `<<<| Plot 2D lon X lat = True |>>>` which is a longitude/latitude contour plot and 
 `<<<| Plot 2D lat X press = True |>>>`, which is a latitudinal cross section. These are encompassed in a `HOLD ON [...]HOLD OFF` block, which tells _MarsPlot_ to place the two graphs on a same page. `fixed.zsurf` means to plot for topography 'zsurf' from the '*fixed.nc' file.  Dimensions like `Ls 0-360`  and `Level [Pa]` are irrelevant for the static file so we leave them to `None`. When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output. Howver we can set the color range to +/- 8000 meter using `Cmin, Cmax  = -10000,10000`
 
-Similarly for the cross-sections plot, `atmos_average.ucomp` refers to the zonal wind variable 'ucomp' from the '*atmos_average.nc' file. We can leave the `Ls 0-360 = None` to use the default setting for the time dimension (for the time, it is the last time step), but we set `Lon +/-180 = 20` to get the closest latitudinal cross section available to 20°E (for the default setting for the longitude dimension is an average across all longitudes, which is not suitable to the unintepolated _atmos_average.nc_ file). 
+Similarly for the cross-sections plot, `atmos_average.ucomp` refers to the zonal wind variable 'ucomp' from the '*atmos_average.nc' file. We can leave the `Ls 0-360 = None` to use the default setting for the time dimension (for the time, it is the last time step), but we set `Lon +/-180 = 20` to get the closest latitudinal cross section available to 20°E (the default setting for the longitude dimension is an average across all longitudes, which is not suitable to the unintepolated _atmos_average.nc_ file). 
 
 Feed the edited template back to _MarsPlot_ with: 
 
 `MarsPlot.py Custom.in`
 
 ```
-'[----------]  0 % (2D_lon_lat :fixed.zsurf)
+[----------]  0 % (2D_lon_lat :fixed.zsurf)
 [#####-----] 50 % (2D_lat_press :atmos_average.ucomp, Ls= (MY 1) 13.61, lon=18.0)
 [##########]100 % (Done)
 ```
@@ -172,7 +172,7 @@ A file _Diagnostic.pdf_ will be generated in the current directory with the requ
 
 `open Diagnostic.pdf` (`evince Diagnostic.pdf` on Linux)
 
-You can try to add a new figure by duplicating  the  entire `<<<| Plot 2D lat X press = True |>>>` below the `HOLD ON [...]HOLD OFF` block. This time,  we compute the  zonally-averaged (`Lon +/-180 = all`)and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd). Note that we change the color map and adjust the axis with the `Axis Options`:
+You can try to add a new figure by copy/pasting and editing the  entire `<<<| Plot 2D lat X press = True |>>>` below the `HOLD ON [...]HOLD OFF` block. For example, to compute the  zonally-averaged (`Lon +/-180 = all`)and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd). Note that we change the color map and adjust the axis with the `Axis Options`:
  
 ```
 <<<<<<<<<<<<<<| Plot 2D lat X press = True |>>>>>>>>>>>>>
