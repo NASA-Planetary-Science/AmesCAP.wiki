@@ -91,7 +91,7 @@ All these files can be created using the _MarsFiles_ utility which handles conve
 MarsFiles.py -h
 MarsFiles.py LegacyGCM_Ls* -fv3 fixed average
 ```
-And check the new content for one of the file with:
+And check the new content for one of the files with:
 ```
 MarsPlot.py -i 00000.atmos_average.nc
 MarsPlot.py -i 00000.fixed.nc
