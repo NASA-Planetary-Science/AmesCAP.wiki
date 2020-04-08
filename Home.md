@@ -35,22 +35,25 @@ Now activate the virtual environment with:
 Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously point to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
 ## Installing the pipeline:
 From **inside** the virtual environment, run: 
-```
-pip install git+https://github.com/alex-kling/amesgcm.git
-```
+
+
+`pip install git+https://github.com/alex-kling/amesgcm.git`
+
 
 _Note that is is also possible to install the packages from a packaged .zip archive:_ 
 _Download an untar the archive anywhere (e.g. in our Downloads directory), run_ 
 `cd amesgcm-master` _and then_ `pip install .`
 
-The Ames Analysis pipeline will automatically add command-line  **Mars*****  tools to your prompt.  To make sure the paths are set-up properly, open a new terminal or actualize your.cshrc/bash_profile with `source ~/.bash_profile` (You will need to source the activation file once again).
+To make sure the paths to the executable are correctly set in your terminal, exit the virtual environment with 
+
+`deactivate`
 
 ## Temporarily enable/disable, and permanently remove the pipeline
 To use the analysis packages run:
 
-`source amesGCM3.7/bin/activate`     (`.../activate.csh`)
+`source amesGCM3.7/bin/activate`     (or `.../activate.csh`)
 
-You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. Check the documentation for any of the executables with:
+You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. Check the documentation for any of the executable with:
 
 `Mars***.py --help` (or `Mars***.py -h` for short)
 
