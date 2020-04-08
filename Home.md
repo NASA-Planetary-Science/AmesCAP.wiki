@@ -46,7 +46,7 @@ _Note that is is also possible to install the packages from a packaged .zip arch
 _Download an untar the archive anywhere (e.g. in our Downloads directory), run_ 
 `cd amesgcm-master` _and then_ `pip install .`
 
-To make sure the paths to the executable are correctly set in your terminal, exit the virtual environment with 
+To make sure the paths to the executables are correctly set in your terminal, exit the virtual environment with 
 
 `deactivate`
 
