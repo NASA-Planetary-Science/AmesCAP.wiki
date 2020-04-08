@@ -106,7 +106,7 @@ MarsFiles.py *atmos_average.nc -c
 MarsFiles.py *fixed.nc -c
 ```
 ## Variable operations
-When provided with no arguments, the variable utility _MarsVars.py_ , has the same functionality as _MarsPlot.py -i_ and displays the content for the file:
+When provided with no arguments, the variable utility _MarsVars.py_ has the same functionality as _MarsPlot.py -i_ and displays the content for the file:
 
 `MarsVars.py 00000.atmos_average.nc`
 
