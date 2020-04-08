@@ -53,9 +53,7 @@ You can check that the tools are installed properly by typing `Mars` and hit the
 
 `Mars***.py --help` (or `Mars***.py -h` for short)
 
-[DO SOME WORK]
-
-To exit the Ames Analysis pipeline, use `deactivate`
+After you are done with your work, you can exit the analysis pipeline with `deactivate`
 
 To permanently remove the amesgcm pipeline, run: `pip uninstall amesgcm` **from** the virtual environment.
 
