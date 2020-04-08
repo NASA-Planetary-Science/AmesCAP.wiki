@@ -80,7 +80,7 @@ For analysis purposes, it is useful to reduce the data from the raw outputs into
 * **daily** : continuous time series
 * **diurn** : 5 days average for each time of the day 
 
-All these files can be created using the _MarsFiles_ utility, than handles conversions from the Legacy format to this new (FV3) format. To create _fixed_ and _average_ files for each of the 10 days output from the Legacy GCM, run:
+All these files can be created using the _MarsFiles_ utility which handles conversions from the Legacy format to this new (FV3) format. To create _fixed_ and _average_ files for each of the 10 days output from the Legacy GCM, run:
 ```
 MarsFiles.py -h
 MarsFiles.py LegacyGCM_Ls* -fv3 fixed average
