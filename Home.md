@@ -35,8 +35,10 @@ Now activate the virtual environment with:
 Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously point to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
 ## Installing the pipeline:
 From **inside** the virtual environment, run: 
-
-`pip install git+https://github.com/alex-kling/amesgcm.git`
+```
+pip install netCDF4
+pip install git+https://github.com/alex-kling/amesgcm.git
+```
 
 _Note that is is also possible to install the packages from a packaged .zip archive:_ 
 _Download an untar the archive anywhere (e.g. in our Downloads directory), run_ 
