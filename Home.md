@@ -34,8 +34,6 @@ Now activate the virtual environment with:
 
 `source amesGCM3.7/bin/activate.csh`  (if you are using **csh/tcsh** )
 
-(or `source amesGCM3.7/bin/activate.csh` etc... depending on your system)
-
 Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously point to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
 ## Installing the pipeline:
 From **inside** the virtual environment, run: 
