@@ -133,30 +133,29 @@ MarsInterp.py  00000.atmos_average.nc -t pstd
 We observe with `MarsPlot.py -i 00000.atmos_average_pstd.nc` that the pressure level axis "pfull" (formerly 24 layers) has disappeared and was replaced by a standard pressure "pstd". Also, the shape for the 3-dimensional variables are different and reflect the new shape of "pstd"
 
 ## Plotting the results with MarsPlot:
-While you may use the software of your choice to visualize the results (e.g. Matlab, IDL), a utility is provided to create 2D figures and 1D line plots that are easily configured from an input template. 
+While you may use the software of your choice to visualize the results (e.g. Matlab, IDL), a utility is provided to create 2D figures and 1D line plots that are easily configured from an input template. To generate a template in the current directory use:
 
+```
+MarsPlot.py -h
+MarsPlot.py --template
+```
+and open the file _Custom.in_ with a text editor  (you can rename the file to _something.in_ if you want).
+
+***
 **Quick Tip:** _MarsPlot_ uses text files with a '_.in_' extension as input files. Select "Python"  as the language (in place of "plain text") then editing the file from text editor (gedit, atom ...) to enable syntax-highlighting of key words. If you are using the **vim** editor, add the following lines to your **~/.vimrc**:_ to recognize "Custom.in' as using Python' syntax. 
 ```
 syntax on
 colorscheme default
 au BufReadPost *.in  set syntax=python
 ```
-_Close the file and run:_ `source ~/.vimrc`
-
-To generate a template in the current directory use:
-
-```
-MarsPlot.py -h
-MarsPlot.py --template
-```
-
-and open the file _Custom.in_ with a text editor  (you can rename the file to _something.in_ if you want).
+Close the file and run: `source ~/.vimrc`
+***
 
 In order to access data in a specific file  _MarsPlot_ uses the `XXXXX.fileN.var` syntax, `XXXXX` being the sol number (e.g "03335", optional), `file` being the file type (e.g "`atmos_average_pstd`"), `N`  being the simulation number (e.g "2" if comparing two different simulations, optional), and `var`the requested variable (e.g "`ucomp`" for the zonal winds).
 
-When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output.  Instructions for additional features are listed at the beginning of _Custom.in_ :  Note the use of the brackets "**[ ]**" for variable operations,  "**{ }**" to overwrite the default dimensions, and  the possibility of adding an unlimited amount of simulations to the **<<<<< Simulations >>>>>** block. 
+When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output.  Instructions for additional features are listed at the beginning of _Custom.in_ :  Note the use of the brackets "**[ ]**" for variable operations,  "**{ }**" to overwrite the default dimensions, and  the possibility of adding an other simulations to the **<<<<< Simulations >>>>>** block for comparison purposes.
 
-After making your edits, feed the template back to _MarsPlot_ with: 
+After making edits, feed the template back to _MarsPlot_ with: 
 
 `MarsPlot.py Custom.in`
 
@@ -166,11 +165,11 @@ After making your edits, feed the template back to _MarsPlot_ with:
 [##########]100 % (Done)
 ```
 
-By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behavior (when debugging), use the   **--debug**. A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with 
+By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behavior (when debugging), use the   **--debug**. 
 
-`open Diagnostic.pdf` (`evince Diagnostic.pdf` on Linux)
+A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with `open Diagnostic.pdf` (`evince Diagnostic.pdf` on Linux)
 
-You can try to add a new figure by editing any of `<<<| Plot ... = True |>>>` block or making another copy of it (copy/paste)  For example, to compute the  zonally-averaged (`Lon +/-180 = all`)and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd). Note that we change the color map and adjust the axis with the `Axis Options`:
+You can try to add a new figure by editing any of `<<<| Plot ... = True |>>>` block or making a copy of it (copy/paste). `HOLD ON[...]HOLD OFF`  For example, to compute the  zonally-averaged (`Lon +/-180 = all`) and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd), we use:
  
 ```
 <<<<<<<<<<<<<<| Plot 2D lat X press = True |>>>>>>>>>>>>>
@@ -182,11 +181,7 @@ Lon +/-180     = all
 2nd Variable   = None
 Axis Options  : Lat = [None,None] | level[Pa] = [1e3,0.1] | cmap = Wistia
 ```
-
-By default `MarsPlot.py Custom.in` runs the requested analysis on the **last** set of output files present in the directory (identified by **XXXXX.fixed.nc**) but to run the analysis over a single specific data file or a range of files, use the **--date**  options:
+Note that we also decided to change the color map and adjust the axis with the `Axis Options` By default `MarsPlot.py Custom.in` runs the requested analysis on the **last** set of output files present in the directory (identified by **XXXXX.fixed.nc**) but to run the analysis over a single specific data file or a range of files, use the **--date**  options:
 
 `MarsPlot.py Custom.in -d 0`
-
-
-
 
