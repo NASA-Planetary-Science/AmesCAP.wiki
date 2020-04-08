@@ -66,14 +66,14 @@ MarsPull.py --ls 0 15
 ```
 This will download three LegacyGCM_Ls000***.nc raw outputs, each ~280MB each.
 
-We can use the **--inspect** command of MarsPlot.py to peak into the content for one of the RAW outputs:
+We can use the **--inspect** command of MarsPlot.py to peak into the content for one of the raw outputs:
 
 `MarsPlot.py -i LegacyGCM_Ls000_Ls004.nc`
 
 Note the characteristic structure for the Legacy GCM raw outputs with 10 days chunks ('_time_') , and 16 time of day ('_ntod_'). 
 
 ## File format conversion
-For analysis purposes, it is useful to reformat the raw output into different formats:
+For analysis purposes, it is useful to reduce the data from the raw outputs into different formats:
 
 * **fixed**:   static fields (e.g. surface albedo, topography)
 * **average**: 5 days averages
