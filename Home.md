@@ -10,7 +10,7 @@ chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh
 ./Anaconda3-2020.02-MacOSX-x86_64.sh
 ```
 Read (ENTER) and accept (yes) the terms. The default installation path is in your home directory:
-_/Users/username/anaconda3_ which works well.
+_/Users/username/anaconda3_ which works well. We also need the following Python packages:
 * numpy (array operations)
 * matplotlib (plotting library)
 * netCDF4 Python (handling of netcdf files)
