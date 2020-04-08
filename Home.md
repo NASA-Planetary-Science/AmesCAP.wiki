@@ -47,7 +47,7 @@ The Ames Analysis pipeline will automatically add command-line  **Mars*****  too
 ## Temporarily enable/disable, and permanently remove the pipeline
 To use the analysis packages run:
 
-`source amesGCM3.7/bin/activate`
+`source amesGCM3.7/bin/activate` (or `source amesGCM3.7/bin/activate.csh` etc... depending on your system)
 
 You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. Check the documentation for any of the executables with:
 
