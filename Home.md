@@ -110,8 +110,7 @@ When provided with no arguments, the variable utility _MarsVars.py_ , has the sa
 
 `MarsVars.py 00000.atmos_average.nc`
 
-To see what _MarVars_ can do, check the `--help` option
-`MarsVars.py -h`
+To see what _MarVars_ can do, check the `--help` option (`MarsVars.py -h`)
 
 For example, to compute the atmospheric density (rho) from the vertical grid data (pk, bk), surface pressure (ps) and air temperature (temp), run:
 
