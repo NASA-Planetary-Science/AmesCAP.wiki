@@ -60,11 +60,13 @@ You can check that the tools are installed properly by typing `Mars` and hit the
 
 `Mars***.py --help` (or `Mars***.py -h` for short)
 
-After you are done with your work, you can exit the analysis pipeline with `deactivate`
+After you are done with your work, you can exit the analysis pipeline with:
+
+ `deactivate`
 
 To upgrade the pipeline, activate the virtual environment as shown above and run :
 
-_pip install git+https://github.com/alex-kling/amesgcm.git --upgrade_
+`pip install git+https://github.com/alex-kling/amesgcm.git --upgrade`
 
 To permanently remove the amesgcm pipeline, activate the virtual environment and run : 
 
