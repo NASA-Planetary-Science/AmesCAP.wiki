@@ -30,7 +30,7 @@ We will create a virtual environment for the Ames analysis pipeline which shares
 
 Now activate the virtual environment with:
 
-`source amesGCM3.7/bin/activate`
+`source amesGCM3.7/bin/activate` (or `source amesGCM3.7/bin/activate.csh` etc... depending on your system)
 
 Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously point to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
 ## Installing the pipeline:
@@ -47,7 +47,7 @@ The Ames Analysis pipeline will automatically add command-line  **Mars*****  too
 ## Temporarily enable/disable, and permanently remove the pipeline
 To use the analysis packages run:
 
-`source amesGCM3.7/bin/activate` (or `source amesGCM3.7/bin/activate.csh` etc... depending on your system)
+`source amesGCM3.7/bin/activate`     (`.../activate.csh`)
 
 You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. Check the documentation for any of the executables with:
 
