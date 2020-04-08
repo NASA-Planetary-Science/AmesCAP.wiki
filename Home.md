@@ -133,7 +133,7 @@ MarsInterp.py  00000.atmos_average.nc -t pstd
 We observe with `MarsPlot.py -i 00000.atmos_average_pstd.nc` that the pressure level axis "pfull" (formerly 24 layers) has disappeared and was replaced by a standard pressure "pstd". Also, the shape for the 3-dimensional variables are different and reflect the new shape of "pstd"
 
 ## Plotting the results with MarsPlot:
-While you may use the software of your choice to visualize the results (e.g. Matlab, IDL), a utility is provided to easily create figures and assemble multi-panel plots from an input template.
+While you may use the software of your choice to visualize the results (e.g. Matlab, IDL), a utility is provided to create 2D figures and 1D line plots that are easily configured from an input template. 
 
 **Quick Tip:** _MarsPlot_ uses text files with a '_.in_' extension as input files. Select "Python"  as the language (in place of "plain text") then editing the file from text editor (gedit, atom ...) to enable syntax-highlighting of key words. If you are using the **vim** editor, add the following lines to your **~/.vimrc**:_ to recognize "Custom.in' as using Python' syntax. 
 ```
@@ -145,19 +145,18 @@ _Close the file and run:_ `source ~/.vimrc`
 
 To generate a template in the current directory use:
 
-`MarsPlot.py -h`
-
-`MarsPlot.py --template`
+```
+MarsPlot.py -h
+MarsPlot.py --template
+```
 
 and open the file _Custom.in_ with a text editor  (you can rename the file to _something.in_ if you want).
 
-The _Custom.in_  template has two demo plots enabled by default after the header: 
-`<<<| Plot 2D lon X lat = True |>>>` which is a longitude/latitude contour plot and 
-`<<<| Plot 2D lat X press = True |>>>`, which is a latitudinal cross section. These are encompassed in a `HOLD ON [...]HOLD OFF` block, which tells _MarsPlot_ to place the two graphs on a same page. `fixed.zsurf` means to plot for topography 'zsurf' from the '*fixed.nc' file.  Dimensions like `Ls 0-360`  and `Level [Pa]` are irrelevant for the static file so we leave them to `None`. When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output. Howver we can set the color range to +/- 8000 meter using `Cmin, Cmax  = -10000,10000`
+In order to access data in a specific file  _MarsPlot_ uses the `XXXXX.fileN.var` syntax, `XXXXX` being the sol number (e.g "03335", optional), `file` being the file type (e.g "`atmos_average_pstd`"), `N`  being the simulation number (e.g "2" if comparing two different simulations, optional), and `var`the requested variable (e.g "`ucomp`" for the zonal winds).
 
-Similarly for the cross-sections plot, `atmos_average.ucomp` refers to the zonal wind variable 'ucomp' from the '*atmos_average.nc' file. We can leave the `Ls 0-360 = None` to use the default setting for the time dimension (for the time, it is the last time step), but we set `Lon +/-180 = 20` to get the closest latitudinal cross section available to 20°E (the default setting for the longitude dimension is an average across all longitudes, which is not suitable to the unintepolated _atmos_average.nc_ file). 
+When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output.  Instructions for additional features are listed at the beginning of _Custom.in_ :  Note the use of the brackets "**[ ]**" for variable operations,  "**{ }**" to overwrite the default dimensions, and  the possibility of adding an unlimited amount of simulations to the **<<<<< Simulations >>>>>** block. 
 
-Feed the edited template back to _MarsPlot_ with: 
+After making your edits, feed the template back to _MarsPlot_ with: 
 
 `MarsPlot.py Custom.in`
 
@@ -167,12 +166,11 @@ Feed the edited template back to _MarsPlot_ with:
 [##########]100 % (Done)
 ```
 
-
-A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with 
+By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behavior (when debugging), use the   **--debug**. A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with 
 
 `open Diagnostic.pdf` (`evince Diagnostic.pdf` on Linux)
 
-You can try to add a new figure by copy/pasting and editing the  entire `<<<| Plot 2D lat X press = True |>>>` below the `HOLD ON [...]HOLD OFF` block. For example, to compute the  zonally-averaged (`Lon +/-180 = all`)and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd). Note that we change the color map and adjust the axis with the `Axis Options`:
+You can try to add a new figure by editing any of `<<<| Plot ... = True |>>>` block or making another copy of it (copy/paste)  For example, to compute the  zonally-averaged (`Lon +/-180 = all`)and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd). Note that we change the color map and adjust the axis with the `Axis Options`:
  
 ```
 <<<<<<<<<<<<<<| Plot 2D lat X press = True |>>>>>>>>>>>>>
@@ -189,16 +187,6 @@ By default `MarsPlot.py Custom.in` runs the requested analysis on the **last** s
 
 `MarsPlot.py Custom.in -d 0`
 
-
-
-
-
-
-
-
-By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behavior (when debugging), use the   **--debug**. 
-Instructions for additional commands are listed at the beginning of \verb+Custom.in+ Note the use of the brackets "\verb+ [ ]+" for variable operations,  "\verb+{ }+" to overwrite the default dimensions, and  the possibility of adding an unlimited amount of simulations to the \verb+<<<<< Simulations >>>>>+ block. Finally, in order to access data in a specific file  use the 
-\verb+XXXXX.fileN.var+ syntax, \verb+XXXXX +being the sol number (e.g "03335", optional),  \verb+file + being the file type (e.g "\verb+atmos_average_plevs+"), \verb+N + being the simulation number (e.g "2" if using a different simulation, optional), and \verb+var +the requested variable (e.g "\verb+ucomp+" for the zonal winds).
 
 
 
