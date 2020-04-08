@@ -2,7 +2,7 @@ Welcome to the NASA Ames Analysis Pipeline.
 
 # INSTALLATION:
 ##  Requirements
-* Python 3: You can use Python if it is installed on your computer (`python3 --version`) If you don't have one available, you can download the latest version of the Anaconda distribution  [here](https://www.anaconda.com/distribution/#download-section) and install it **locally** from a terminal with:
+* Python 3: You can use Python if it is installed on your computer (`python3 --version`) If you don't have python available, you can download the latest version of the Anaconda distribution  [here](https://www.anaconda.com/distribution/#download-section) and install it **locally** from a terminal with:
 ```
 chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh   
 ./Anaconda3-2020.02-MacOSX-x86_64.sh
