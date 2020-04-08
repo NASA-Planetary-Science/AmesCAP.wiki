@@ -1,4 +1,4 @@
-Welcome to the Mars Climate Modeling Center (MCMC) Analysis Pipeline. By the end of this tutorial, you will know to download Mars Climate data from the MCMC's data portal, reduce these large dataset and make plots for winds at the beginning of the Martian Northern Spring. 
+Welcome to the Mars Climate Modeling Center (MCMC) Analysis Pipeline. By the end of this tutorial, you will know how to download Mars Climate data from the MCMC's data portal, reduce these large climate simulations to meaningful data, and make plots for winds at the beginning of the Martian Northern Spring. 
 
 # INSTALLATION:
 ##  Requirements
