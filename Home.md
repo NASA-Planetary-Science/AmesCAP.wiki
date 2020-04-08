@@ -4,7 +4,7 @@ Welcome to the Mars Climate Modeling Center (MCMC) Analysis Pipeline. By the end
 ##  Requirements
 The analysis pipeline is entirely written in pure Python, which is an intuitive and open source programming language. The dependencies are the following:
 
-* Python 3: You can use Python if it is installed on your computer (`python3 --version`) If you don't have python available, you can download the latest version of the Anaconda distribution  [here](https://www.anaconda.com/distribution/#download-section) and install it **locally** from a terminal with:
+* Python 3: You can use Python if it is installed on your computer (from a terminal: `python3 --version`) If you don't have python available, you can download the latest version of the Anaconda distribution  [here](https://www.anaconda.com/distribution/#download-section) and install it **locally** from a terminal with:
 ```
 chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh   
 ./Anaconda3-2020.02-MacOSX-x86_64.sh
