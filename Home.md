@@ -30,8 +30,9 @@ We will create a virtual environment for the Ames analysis pipeline which shares
 
 Now activate the virtual environment with:
 
-`source amesGCM3.7/bin/activate`    (if you are using **bash** )
-source amesGCM3.7/bin/activate.csh  (if you are using **csh/tcsh** )
+`source amesGCM3.7/bin/activate`     (if you are using **bash** )
+
+`source amesGCM3.7/bin/activate.csh`  (if you are using **csh/tcsh** )
 
 (or `source amesGCM3.7/bin/activate.csh` etc... depending on your system)
 
