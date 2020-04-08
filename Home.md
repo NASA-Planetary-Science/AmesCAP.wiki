@@ -49,7 +49,7 @@ To use the analysis packages run:
 
 `source amesGCM3.7/bin/activate`
 
-You can check that the tools are installed properly with:
+You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. Check the documentation for any of the executables with:
 
 `Mars***.py --help` (or `Mars***.py -h` for short)
 
