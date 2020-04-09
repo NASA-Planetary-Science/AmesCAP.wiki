@@ -23,6 +23,11 @@ If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
 
 If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use the full path: `/Users/username/anaconda3/bin/pip install netCDF4`
 
+***
+Important note for Windows users using Cygwin:
+In place of _../anaconda3/bin/pip_ your installation may say  ../anaconda3/**Scripts**/pip**.exe**
+
+
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
