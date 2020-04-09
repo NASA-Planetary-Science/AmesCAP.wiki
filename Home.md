@@ -24,8 +24,8 @@ If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
 If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use the full path: `/Users/username/anaconda3/bin/pip install netCDF4`
 
 ***
-Important note for Windows users using Cygwin:
-In place of _../anaconda3/bin/pip_ your installation may say  ../anaconda3/**Scripts**/pip**.exe**
+### Note for Windows users using Cygwin:
+In place of _../anaconda3/bin/pip_ your installation may say  _../anaconda3/**Scripts**/pip**.exe**_
 
 
 ## Creation of a virtual environment:
