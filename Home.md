@@ -97,7 +97,8 @@ For analysis purposes, it is useful to reduce the data from the raw outputs into
 * **daily** : continuous time series
 * **diurn** : 5 days average for each time of the day 
 
-All these files can be created using the _MarsFiles_ utility which handles conversions from the Legacy format to this new (FV3) format. To create _fixed_ and _average_ files for each of the 10 days output from the Legacy GCM, run:
+New files for each of the formats listed above can be created using the _MarsFiles_ utility which handles conversions from the Legacy format to this new (FV3) format. To create _fixed_ and _average_ files for each of the 10 days output from the Legacy GCM, run:
+
 ```
 MarsFiles.py -h
 MarsFiles.py LegacyGCM_Ls* -fv3 fixed average
@@ -107,7 +108,7 @@ And check the new content for one of the files with:
 MarsPlot.py -i 00000.atmos_average.nc
 MarsPlot.py -i 00000.fixed.nc
 ```
-Moving forward with the postprocessing pipeline, it is the user's choice to proceed with individual sets of files (00000, 00010, and 00020 files in our example), or merge those files at one.  
+Moving forward with the postprocessing pipeline, it is the user's choice to proceed with individual sets of files (00000, 00010, and 00020 files in our example), or merge those files together into one. 
 All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input, and keeping separate files can be strategic when memory computer memory is limited (the **daily** files remain 280MB each and there are 67 of those in one Mars year).
 
 Since we are working with 5 days average, which are relatively small, we can use the **--combine** option of _MarsFiles_ to merge them together:
@@ -138,7 +139,7 @@ Similarly, we will perform a column integration for the water vapor (vap_mass) w
 Similarly, we observed that a new variable "colint_vap_mass" was added to the file. while "ice_num" and "dst_num" have disappeared.
 
 ## Pressure interpolation
-The Ames GCM uses a pressure coordinate in the vertical, which means that a same atmospheric layer will be located at different geometric heights (and pressure levels) between the atmospheric columns. Before we do any zonal averaging, it is therefore necessary to interpolate the data in all the columns to a same standard pressure. This operation is done with the _MarsInterp_ utility using **--type pstd** options: 
+The Ames GCM uses a pressure coordinate in the vertical, which means that a single atmospheric layer will be located at different geometric heights (and pressure levels) between the atmospheric columns. Before we do any zonal averaging, it is therefore necessary to interpolate the data in all the columns to a same standard pressure. This operation is done with the _MarsInterp_ utility using **--type pstd** options: 
 
 ```
 MarsInterp.py -h 
@@ -167,7 +168,7 @@ Close the file and run: `source ~/.vimrc`
 
 In order to access data in a specific file  _MarsPlot_ uses the `XXXXX.fileN.var` syntax, `XXXXX` being the sol number (e.g "03335", optional), `file` being the file type (e.g "`atmos_average_pstd`"), `N`  being the simulation number (e.g "2" if comparing two different simulations, optional), and `var`the requested variable (e.g "`ucomp`" for the zonal winds).
 
-When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output.  Instructions for additional features are listed at the beginning of _Custom.in_ :  Note the use of the brackets "**[ ]**" for variable operations,  "**{ }**" to overwrite the default dimensions, and  the possibility of adding an other simulations to the **<<<<< Simulations >>>>>** block for comparison purposes.
+When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output.  Instructions for additional features are listed at the beginning of _Custom.in_ :  Note the use of the brackets "**[ ]**" for variable operations,  "**{ }**" to overwrite the default dimensions, and  the possibility of adding another simulation to the **<<<<< Simulations >>>>>** block for comparison purposes.
 
 After making edits, feed the template back to _MarsPlot_ with: 
 
