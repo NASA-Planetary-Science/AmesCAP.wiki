@@ -50,8 +50,35 @@ To make sure the paths to the executables are correctly set in your terminal, ex
 
 `deactivate`
 
-This complete the one-time installation of the Ames analysis pipeline.
+This complete the one-time installation of the Ames analysis pipeline:
+
+amesGCM3.7/
+├── bin
+│   ├── MarsFiles.py
+│   ├── MarsInterp.py
+│   ├── MarsPlot.py
+│   ├── MarsPull.py
+│   ├── MarsVars.py
+│   ├── activate
+│   ├── activate.csh
+│   ├── pip
+│   └── python3
+├── lib
+│   └── python3.7
+│       └── site-packages
+│           ├── netCDF4
+│           └── amesgcm
+│               ├── FV3_utils.py
+│               ├── Ncdf_wrapper.py
+│               └── Script_utils.py
+├── mars_data
+│   └── Legacy.fixed.nc
+└── mars_templates
+    └── legacy.in
+
+
 ## Use, upgrade, and remove the pipeline
+
 Every time you want to use the analysis pipeline from a new terminal session, simply run:
 
 `source amesGCM3.7/bin/activate`            (`source amesGCM3.7/bin/activate.csh` in **csh/tcsh**)
