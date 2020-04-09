@@ -51,7 +51,7 @@ To make sure the paths to the executables are correctly set in your terminal, ex
 `deactivate`
 
 This complete the one-time installation of the Ames analysis pipeline:
-
+```
 amesGCM3.7/
 ├── bin
 │   ├── MarsFiles.py
@@ -75,7 +75,7 @@ amesGCM3.7/
 │   └── Legacy.fixed.nc
 └── mars_templates
     └── legacy.in
-
+```
 
 ## Use, upgrade, and remove the pipeline
 
@@ -99,7 +99,7 @@ To permanently remove the amesgcm pipeline, activate the virtual environment and
 
 `pip uninstall amesgcm` 
 
-It is also safe to delete the entire _amesGCM3.7_ directory as this will not affect your Python distribution. 
+It is also safe to delete the entire _amesGCM3.7_ virtual environment directory as this will not affect your main Python distribution. 
 
 # TUTORIAL:
 ## Download raw Legacy GCM outputs
