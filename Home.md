@@ -102,6 +102,8 @@ To permanently remove the amesgcm pipeline, activate the virtual environment and
 It is also safe to delete the entire _amesGCM3.7_ virtual environment directory as this will not affect your main Python distribution. 
 
 # TUTORIAL:
+#Overview
+![](https://raw.githubusercontent.com/alex-kling/amesgcm/master/cheat_sheet.png)
 ## Download raw Legacy GCM outputs
 The data from the Legacy GCM is archived every 1.5 hours (i.e 16 times a day) and packaged in chunks of 10 sols (1 sol = 1 martian days). Files are available for download on the MCMC Data portal at : [https://data.nas.nasa.gov/legacygcm/data_legacygcm.php](https://data.nas.nasa.gov/legacygcm/data_legacygcm.php), and referenced by their solar longitude or "_Ls_", which  is 0° at the vernal equinox (beginning of Northern spring), 90° during the summer solstice, 180° at the autumnal equinox, and 270° during winter solstice. To download a 30-sols chunk starting at the beginning at the the martian year (Ls =0 to Ls=15), navigate to a place you would like to store the data and run :
 ```
