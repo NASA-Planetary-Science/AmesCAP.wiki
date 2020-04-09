@@ -4,7 +4,7 @@ Welcome to the Mars Climate Modeling Center (MCMC) Analysis Pipeline. By the end
 ##  Requirements
 The analysis pipeline is entirely written in pure Python, which is an intuitive and open source programming language. The dependencies are the following:
 
-* Python 3: You can use Python if it is installed on your computer (from a terminal: `python3 --version`) If you don't have python available, you can download the latest version of the Anaconda distribution  [here](https://www.anaconda.com/distribution/#download-section). In MacOS and Linux, you can install it **locally** from a terminal with:
+* Python 3: It you are already a Python user, you can install the Ames analysis pipeline on top of you current installation. For new users, we recommend to use the latest version of the Anaconda Python distribution  [here](https://www.anaconda.com/distribution/#download-section), as it already ships with important packages such as the _numpy_ and the _matplotlib_ pre-compiled.In MacOS and Linux, you can install it **locally** from a terminal with:
 
 ```
 chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh   
@@ -22,7 +22,7 @@ If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
 `pip install netCDF4`. 
 
 If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use the full path: `/Users/username/anaconda3/bin/pip install netCDF4`
-If you have downloaded the Anaconda distribution , it already ships with the _numpy_ and the _matplotlib_ packages so there is no need to install those.
+
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3.7_ to remind ourselves that it shares the same structure that the core python it is derived from (e.g. _amesGCM3.7/bin_ _amesGCM3.7/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
