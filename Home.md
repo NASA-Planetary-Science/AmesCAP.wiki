@@ -230,3 +230,65 @@ Note that we also decided to change the color map and adjust the axis with the `
 
 `MarsPlot.py Custom.in -d 0`
 
+# Moving forward with your own analysis
+
+You can customize your on plots using the programming language of your choice. Here is a script to get you started in Python to be run from **inside** the virtual environment. Copy-paste the following inside a script named _demo.py_ and run:
+
+`python  demo.py`
+
+***
+
+```
+#======================= Import python packages ================================
+import numpy as np                          # for array operations
+import matplotlib.pyplot as plt             # python plotting library
+from netCDF4 import Dataset                 # to read .nc files
+#===============================================================================
+
+# Open a fixed.nc file, read some variables and close it.
+f_fixed=Dataset('/Users/akling/test/00000.fixed.nc','r') 
+lon=f_fixed.variables['lon'][:]
+lat=f_fixed.variables['lat'][:]
+zsurf=f_fixed.variables['zsurf'][:]  
+f_fixed.close()
+
+# Open a dataset and read the 'variables' attribute from the NETCDF FILE
+f_average_pstd=Dataset('/Users/akling/test/00000.atmos_average_pstd.nc','r')
+vars_list     =f_average_pstd.variables.keys() 
+print('The variables in the atmos files are: ',vars_list) 
+
+# Read the 'shape' and 'units' attribute from the temperature VARIABLE
+Nt,Nz,Ny,Nx = f_average_pstd.variables['temp'].shape 
+units_txt   = f_average_pstd.variables['temp'].units
+print('The data dimensions are Nt,Nz,Ny,Nx=',Nt,Nz,Ny,Nx)
+# Read the pressure, time, and the temperature for an equatorial cross section
+pstd       = f_average_pstd.variables['pstd'][:]   
+areo       = f_average_pstd.variables['areo'][0] #solar longitude for
+temp       = f_average_pstd.variables['temp'][0,:,18,:] #time, press, lat, lon
+f_average_pstd.close()
+
+ #get the latitude of the cross section. 
+lat_cross=lat[18]
+
+# Example of accessing  functions from the Ames Pipeline if we wanted to plot 
+# the data  in a different coordinate system  (0>360 instead of +/-180  )
+from amesgcm.FV3_utils import lon180_to_360,shiftgrid_180_to_360 
+lon360=lon180_to_360(lon); 
+temp360=shiftgrid_180_to_360(lon,temp) 
+
+# Define contour for plotting
+conts= np.linspace(150,250,32)
+
+#Create a figure with the data 
+plt.close('all')
+ax=plt.subplot(111)
+plt.contourf(lon,pstd,temp,conts,cmap='jet',extend='both')
+plt.colorbar()
+# Axis labeling 
+ax.invert_yaxis()
+ax.set_yscale("log") 
+plt.xlabel('Longitudes')
+plt.ylabel('Pressure [Pa]')
+plt.title('Temperature [%s] at Ls %03i, lat= %.2f '%(units_txt,areo,lat_cross))
+plt.show()
+```
