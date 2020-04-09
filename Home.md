@@ -24,17 +24,17 @@ If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
 If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use the full path: `/Users/username/anaconda3/bin/pip install netCDF4`
 
 ## Creation of a virtual environment:
-We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3.7_ to remind ourselves that it shares the same structure that the core python it is derived from (e.g. _amesGCM3.7/bin_ _amesGCM3.7/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
+We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
-`python3.7 -m venv --system-site-packages amesGCM3.7`
+`python3 -m venv --system-site-packages amesGCM3`
 
 Now activate the virtual environment with:
 
-`source amesGCM3.7/bin/activate`     (if you are using **bash** )
+`source amesGCM3/bin/activate`     (if you are using **bash** )
 
-`source amesGCM3.7/bin/activate.csh`  (if you are using **csh/tcsh** )
+`source amesGCM3/bin/activate.csh`  (if you are using **csh/tcsh** )
 
-Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously point to _amesGCM3.7/bin/python3_ and _amesGCM3.7/bin/pip_ so there is no need use the full paths.
+Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously point to _amesGCM3/bin/python3_ and _amesGCM3/bin/pip_ so there is no need use the full paths.
 ## Installing the pipeline:
 From **inside** the virtual environment, run: 
 
@@ -52,7 +52,7 @@ To make sure the paths to the executables are correctly set in your terminal, ex
 
 This complete the one-time installation of the Ames analysis pipeline:
 ```
-amesGCM3.7/
+amesGCM3/
 ├── bin
 │   ├── MarsFiles.py
 │   ├── MarsInterp.py
@@ -81,7 +81,7 @@ amesGCM3.7/
 
 Every time you want to use the analysis pipeline from a new terminal session, simply run:
 
-`source amesGCM3.7/bin/activate`            (`source amesGCM3.7/bin/activate.csh` in **csh/tcsh**)
+`source amesGCM3/bin/activate`            (`source amesGCM3/bin/activate.csh` in **csh/tcsh**)
 
 You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. Check the documentation for any of the executable with:
 
@@ -99,7 +99,7 @@ To permanently remove the amesgcm pipeline, activate the virtual environment and
 
 `pip uninstall amesgcm` 
 
-It is also safe to delete the entire _amesGCM3.7_ virtual environment directory as this will not affect your main Python distribution. 
+It is also safe to delete the entire _amesGCM3_ virtual environment directory as this will not affect your main Python distribution. 
 
 # TUTORIAL:
 ## Overview of the process
