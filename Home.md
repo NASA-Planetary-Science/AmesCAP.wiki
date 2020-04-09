@@ -103,7 +103,7 @@ It is also safe to delete the entire _amesGCM3.7_ virtual environment directory 
 
 # TUTORIAL:
 ## Overview of the process
-The following step will be used to access the data, reduce it, compute additional diagnostics, interpolate the diagnostics to standard pressures levels, and visualize the results. 
+The following steps will be used to access the data, reduce it, compute additional diagnostics, interpolate the diagnostics to standard pressures levels, and visualize the results. 
 
 ![](https://raw.githubusercontent.com/alex-kling/amesgcm/master/cheat_sheet.png)
 ## Download raw Legacy GCM outputs
