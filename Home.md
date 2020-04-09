@@ -26,7 +26,13 @@ If `which pip` points to somewhere else (e.g. an old python2 pip executable in _
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
+Verify that `which python3` or `whereis python3` points to your anaconda distributuion (e.g _/Users/username/anaconda3/bin/python3_). Running `python --version` is also a good way to identify the executable currently called from the command-line. Then run:
+
 `python3 -m venv --system-site-packages amesGCM3`
+
+If `which python3` points to somewhere else (e.g. an other executable like _/usr/local/bin/python), use the full path to be safe:
+
+`/Users/username/anaconda3/bin/python3 -m venv --system-site-packages amesGCM3`
 
 Now activate the virtual environment with:
 
