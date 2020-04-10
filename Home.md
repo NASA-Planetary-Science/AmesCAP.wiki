@@ -10,34 +10,37 @@ The analysis pipeline is entirely written in pure Python, which is an intuitive 
 chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh   
 ./Anaconda3-2020.02-MacOSX-x86_64.sh
 ```
-Read (ENTER) and accept (yes) the terms. You can modify the default installation directory if you would like, for example _/Users/username/anaconda3_ works well. We also need the following Python packages:
+Read (ENTER) and accept (yes) the terms. Take note of the location for the installation directory. You can use the default location or change it if you would like, for example _/Users/username/anaconda3_ works well. We will also need the following Python packages:
 * numpy (array operations)
 * matplotlib (plotting library)
 * netCDF4 Python (handling of netcdf files)
 * requests (for downloading data from the MCMC Portal)
 
-The Ames Analysis Pipeline will automatically install required packages in a self-contained **virtual environment** but if you prefer to permanently install packages like [netCDF4](https://unidata.github.io/netcdf4-python/netCDF4/index.html) for your own coding projects, it is easy to do: 
-If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
+Before we proceed with the installation of new modules, it is important to verify that you using the versions of Python and _pip_ that you are intending to (_pip_ is the Python package manager), and not old versions than may be sitting on your system (e.g. an old _python2_ or _pip_ executables located in _/usr/local/bin/pip_ ...)
 
-`pip install netCDF4`. 
+Type `python` and hit the TAB key. Multiple options might be available (e.g _python_, _python2_, _python 3.7_, _python.exe_).
 
-If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use the full path: `/Users/username/anaconda3/bin/pip install netCDF4`
+Pick the one you think may be the latest version you have installed and confirm this with the _which_ or _whereis_ commands, for example:
 
-***
-### Note for Windows users using Cygwin:
-In place of _../anaconda3/bin/pip_ your installation may say  _../anaconda3/**Scripts**/pip**.exe**_
+```
+python --version 
+whereis python3
+which python.exe
+```
+
+We are looking for something that looks like it was installed with anaconda, like _/username/anaconda3/bin/python3_.  Then type `pip` and hit the TAB key to see what the options are. Find the version of pip with a location that matches those of the python executable we just found with  ```whereis pip ``` or ```which pip3 ```...
+If  `which python3` or `whereis python3` points to your anaconda distribution (e.g _/Users/username/anaconda3/bin/python3_). 
+`which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_)
+
+Verify that `which python3` and `which pip` points to your anaconda distribution (e.g _/Users/username/anaconda3/bin/python3_), there is no ambiguity.  If it return multiple locations, proceed with using the full paths, e.g
+`/Users/username/anaconda3/bin/python3` instead of `python3` or `/Users/username/anaconda3/bin/pip` instead of `pip`.
 
 
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
-Verify that `which python3` or `whereis python3` points to your anaconda distribution (e.g _/Users/username/anaconda3/bin/python3_). Running `python --version` is also a good way to identify the executable currently called from the command-line. Then run:
 
-`python3 -m venv --system-site-packages amesGCM3`
-
-If `which python3` points to somewhere else (e.g. an other executable like _/usr/local/bin/python), use the full path to be safe:
-
-`/Users/username/anaconda3/bin/python3 -m venv --system-site-packages amesGCM3`
+`python3 -m venv --system-site-packages amesGCM3` ( or `/Users/username/anaconda3/bin/python3 -m venv --system-site-packages amesGCM3`)
 
 Now activate the virtual environment with:
 
@@ -45,9 +48,20 @@ Now activate the virtual environment with:
 
 `source amesGCM3/bin/activate.csh`  (if you are using **csh/tcsh** )
 
-Inside the virtual environment, the _python3_ and  _pip_ commands unambiguously point to _amesGCM3/bin/python3_ and _amesGCM3/bin/pip_ so there is no need use the full paths.
+You may notice that your prompt change from _username>_ to _**(amesGCM3)**username_ which indicates that you are INSIDE the virtual environment, even when navigation to deifferent diectories on your machine.  For Windows users using **Cygwin**, the directory structure may be _../anaconda3/**Scripts**/activate_
+
+After entering the virtual environment, the _python3_ and  _pip_ commands should unambiguously point to _amesGCM3/bin/python3_ and _amesGCM3/bin/pip_ so there is no need use the full paths. 
+
+```which pip3 ```
 ## Installing the pipeline:
 From **inside** the virtual environment, run: 
+
+The Ames Analysis Pipeline will automatically install required packages in a self-contained **virtual environment** but if you prefer to permanently install packages like [netCDF4](https://unidata.github.io/netcdf4-python/netCDF4/index.html) for your own coding projects, it is easy to do: 
+If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
+If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use the full path: `/Users/username/anaconda3/bin/pip install netCDF4`
+`pip install netCDF4`. 
+
+
 
 
 `pip install git+https://github.com/alex-kling/amesgcm.git`
