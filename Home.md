@@ -48,7 +48,7 @@ If  `which python3` or `whereis python3` points to your anaconda distribution (e
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
 
-`python3 -m venv --system-site-packages amesGCM3` ( or `/Users/username/anaconda3/bin/python3 -m venv --system-site-packages amesGCM3`)
+`python3 -m venv --system-site-packages amesGCM3` 
 
 Now activate the virtual environment with:
 
