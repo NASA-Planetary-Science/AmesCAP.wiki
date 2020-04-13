@@ -5,10 +5,10 @@ Welcome to the Mars Climate Modeling Center (MCMC) Analysis Pipeline. By the end
 
 The analysis pipeline is entirely written in pure Python, which is an intuitive and open source programming language. You may identify yourself in one the following categories:
 * A. You are familiar with the Python infrastructure and would like to install the Analysis pipeline on top of your current Python installation: Skip to **Installing the pipeline**, and note that you may have to manually add aliases to the _Mars***.py_ executables to your search path.
-* B. You have experience with Python but not with managing packages, or are new to Python: We will install a fresh Python distribution **locally** on your system (this does not require admin permission) to ensure there is no conflict with other Python versions that may be on your system. Additionally, we will install the Analysis pipeline in a self-contained _virtual environment_  which will allow you to use your fresh Python for other projects, (including downloading and upgrading packages), without the risk of altering the analysis pipeline.
+* B. You have experience with Python but not with managing packages, or are new to Python: We will install a fresh Python distribution **locally** on your system (this does not require admin permission) to ensure there is no conflict with other Python versions that may be on your system. Additionally, we will install the Analysis pipeline in a self-contained _virtual environment_  which will allow you to use your fresh Python installation for other projects. For example, you will be able to download and upgrade others packages without the risk of altering the analysis pipeline.
  
 
-The dependencies are the following:
+The dependencies for the analysis pipeline are the following:
 
 * Python 3: It you are already a Python user, you can install the Ames analysis pipeline on top of you current installation. For new users, we recommend to use the latest version of the Anaconda Python distribution available [here](https://www.anaconda.com/distribution/#download-section), as it already ships with important math and plotting packages (e.g _numpy_, _matplotlib_) pre-compiled. In MacOS and Linux, you can install a fresh Python3  **locally** from a terminal with:
 
