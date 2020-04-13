@@ -18,9 +18,13 @@ Read (ENTER) and accept (yes) the terms. Take note of the location for the insta
 
 Before we proceed with the installation of new modules, it is important to verify that you using the versions of Python and _pip_ that you are intending to (_pip_ is the Python package manager), and not old versions than may be sitting on your system (e.g. an old _python2_ or _pip_ executables located in _/usr/local/bin/pip_ ...)
 
-Type `python` and hit the TAB key. Multiple options might be available (e.g _python_, _python2_, _python 3.7_, _python.exe_).
+To make sure the paths are fully actualized, we recommend to close the current terminal and open a fresh terminal tab. Run 
 
-Pick the one you think may be the latest version you have installed and confirm this with the _which_ or _whereis_ commands, for example:
+`echo $PATH` 
+
+and verify that _Ananconda_ or _anaconda_ shows up somewhere in the search path, (e.g _/Users/username/anaconda3/bin_)
+
+From that new terminal, type `python` and hit the TAB key. If multiple options are be available (e.g _python_, _python2_, _python 3.7_, _python.exe_), pick the one you think may be from the Ananconda version you just installed and confirm this with the _which_ or _whereis_ commands, for example:
 
 ```
 python --version 
@@ -28,10 +32,8 @@ whereis python3
 which python.exe
 ```
 
-We are looking for something that looks like it was installed with anaconda, like _/username/anaconda3/bin/python3_.  Then type `pip` and hit the TAB key to see what the options are and find the version of _pip_ with a location that matches those of the python executable with  ```whereis pip ``` or ```which pip3 ```...
-If  `which python3` or `whereis python3` points to your anaconda distribution (e.g _/Users/username/anaconda3/bin/python3_). 
-
-Verify that `which python3` and `which pip` return multiple locations, proceed with using the full paths, e.g
+We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_.  Then type `pip` and hit the TAB key to see what the options are and find the version of _pip_ with a location that matches those of the python executable with  ```whereis pip ``` or ```which pip3 ```...
+If  `which python3` or `whereis python3` points to your anaconda distribution (e.g _/Users/username/anaconda3/bin/python3_), you are set, if not, proceed with using the full paths, e.g
 `/Users/username/anaconda3/bin/python3` instead of `python3` or `/Users/username/anaconda3/bin/pip` instead of `pip` to be safe.
 
 
