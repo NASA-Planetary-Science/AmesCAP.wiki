@@ -25,7 +25,7 @@ Read (ENTER) and accept (yes) the terms. Take note of the location for the insta
 
 Before we proceed with the installation of new modules, it is important to verify that you using the versions of Python and _pip_ that you are intending to (_pip_ is the Python package manager), and not old versions than may be sitting on your system (e.g. an old _python2_ or _pip_ executables located in _/usr/local/bin/pip_ ...)
 
-To make sure the paths are fully actualized, we recommend to close the current terminal. Then, ppen a fresh terminal tab and run:  
+To make sure the paths are fully actualized, we recommend to close the current terminal. Then, open a fresh terminal tab and run:  
 
 `echo $PATH` 
 
