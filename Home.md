@@ -134,16 +134,16 @@ Every time you want to use the analysis pipeline from a new terminal session, si
 
 You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. 
 
-Check the documentation for any of the executable with:
-
-`Mars***.py --help` (e.g. `MarsPlot.py -h` for short)
-
-If no executable show up, consider using full paths, e.g. `~/amesGCM3/bin/MarsPlot.py -h` and add your own aliases:
+If no executable show up, consider using full paths, e.g. `~/amesGCM3/bin/MarsPlot.py` and later add your own aliases to your _~/.bash_profile_ (bash) or _~/.cshrc_ (csh)
 
 `alias MarsPlot.py='/username/amesGCM3/bin/MarsPlot.py'` (in bash)
 
 `alias MarsPlot.py /username/amesGCM3/bin/MarsPlot.py`    (in csh)
- 
+
+Check the documentation for any of the executable with the `--help` option:
+
+`Mars***.py --help` (e.g. `MarsPlot.py -h` for short)
+
 
 After you are done with your work, you can exit the analysis pipeline with:
 
