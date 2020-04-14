@@ -27,7 +27,7 @@ We also make sure to check YES  for _Add Anaconda to my PATH environment variabl
 
 ***
 
-The analysis pipeline also requires the following **Python packages**:
+The analysis pipeline also requires the following **Python packages** which will be installed automatically in the analysis pipeline virtual environment (more on this later):
 * **numpy** (array operations)
 * **matplotlib** (plotting library)
 * **netCDF4 Python** (handling of netcdf files)
