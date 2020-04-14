@@ -8,23 +8,26 @@ The analysis pipeline is entirely written in pure Python, which is an intuitive 
 ##  Requirements
 
 
-* **Python 3**: It you are already a Python user, you can install the Ames analysis pipeline on top of you current installation. For new users, we recommend to use the latest version of the Anaconda Python distribution available [here](https://www.anaconda.com/distribution/#download-section), as it already ships with important math and plotting packages (e.g _numpy_, _matplotlib_) pre-compiled. 
+**Python 3**: It you are already a Python user, you can install the Ames analysis pipeline on top of you current installation. For new users, we recommend to use the latest version of the Anaconda Python distribution available [here](https://www.anaconda.com/distribution/#download-section), as it already ships with pre-compiled math and plotting packages (e.g. _numpy_, _matplotlib_), and pre-compiled libraries (e.g. hdf5 headers to read netcdf files).
 
-- In MacOS and Linux, you can install a fresh Python3  **locally** from a terminal with:
+* In MacOS and Linux, you can install a fresh Python3  **locally** from a terminal with:
 
 `chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh` (this make the .sh file executable)
+
 `./Anaconda3-2020.02-MacOSX-x86_64.sh`          (this runs the executable)
 
 Read (ENTER) and accept (yes) the terms. Take note of the location for the installation directory. You can use the default location or change it if you would like, for example _/Users/username/anaconda3_ works well. 
 
-- In Windows, we recommend installing the pipeline under a Linux-type environment using [Cygwin](https://www.cygwin.com/), so we can use command line tools. Simply download the _Windows_ version on the [Anaconda website](https://www.anaconda.com/distribution/#download-section) and follow the instructions from the installation GUI.
+* In Windows, we recommend installing the pipeline under a Linux-type environment using [Cygwin](https://www.cygwin.com/), so we can use command line tools. Simply download the _Windows_ version on the [Anaconda website](https://www.anaconda.com/distribution/#download-section) and follow the instructions from the installation GUI.
 
 When asked about the installation location, make sure you install Python under your emulated-Linux home _/home/username_ and **not** on the default location _/cygdrive/c/Users/username/anaconda3_. From the installation GUI, the path you want to select is something like:
 
 `C:/Program Files/cygwin64/home/username/anaconda3`
 We also make sure to check YES  for _Add Anaconda to my PATH environment variable_
 
-The analysis pipeline are the following also need the following **Python packages**:
+***
+
+The analysis pipeline also requires the following **Python packages**:
 * **numpy** (array operations)
 * **matplotlib** (plotting library)
 * **netCDF4 Python** (handling of netcdf files)
