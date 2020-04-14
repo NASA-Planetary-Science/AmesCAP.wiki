@@ -270,7 +270,7 @@ Note that we also decided to change the color map and adjust the axis with the `
 
 # Moving forward with your own analysis
 
-You can customize your own plots using the programming language of your choice. Here is a script to get you started in Python to be run from **inside** the virtual environment. Copy-paste the following inside a script named _demo.py_ and run:
+You can customize your own plots using the programming language of your choice. Here is a script to get you started in Python. Unless you have installed python-netCDF4 and the analysis pipeline on top of your main distribution, the script has to be be run from **inside** the virtual environment in order to access the _netCDF4_ and _amesgcm_ packages)  Copy-paste the following inside a script named _demo.py_ and run:
 
 `python  demo.py`
 
@@ -309,9 +309,10 @@ f_average_pstd.close()
 lat_cross=lat[18]
 
 # Example of accessing  functions from the Ames Pipeline if we wanted to plot 
-# the data  in a different coordinate system  (0>360 instead of +/-180  )
+# the data  in a different coordinate system  (0>360 instead of +/-180 )
+#----
 from amesgcm.FV3_utils import lon180_to_360,shiftgrid_180_to_360 
-lon360=lon180_to_360(lon); 
+lon360=lon180_to_360(lon)
 temp360=shiftgrid_180_to_360(lon,temp) 
 
 # Define contour for plotting
