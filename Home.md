@@ -267,7 +267,7 @@ After inspecting the file, feed the template back to _MarsPlot_ with:
 [##########]100 % (Done)
 ```
 
-By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behavior (when debugging), use the   **--debug**. 
+By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal and overlayed in the figures. To by-pass this behavior (when debugging), use the  **--debug** option. 
 
 A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with a pdf viewer (e.g: `open Diagnostic.pdf` on MacOS, or `evince Diagnostic.pdf` on Linux). If you have used the `--output png` formatting option, the images will be located in _plots/_ in the current directory. 
 
