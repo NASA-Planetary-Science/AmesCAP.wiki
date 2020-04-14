@@ -91,7 +91,7 @@ From **inside** the virtual environment, run:
 `pip install git+https://github.com/alex-kling/amesgcm.git`
 
 
-_Note that is is also possible to install the packages from a packaged .zip archive:_ 
+_Note that is is also possible to install the packages from the 'amesgcm-master.zip' archive:_ 
 _Download an untar the archive anywhere (e.g. in our Downloads directory), run_ 
 `cd amesgcm-master` _and then_ `pip install .`
 
