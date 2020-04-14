@@ -40,13 +40,13 @@ Optionally, you can install:
 
 Before we proceed with the installation of new modules, it is important to verify that you using the versions of Python and _pip_ that you are intending to (_pip_ is the Python package manager), and not old versions than may be sitting on your system (e.g. an old _python2_ or _pip_ executables located in _/usr/local/bin/pip_ ...)
 
-To make sure the paths are fully actualized, we recommend to close the current terminal. Then, open a fresh terminal, type `python` and hit the TAB key. If multiple options are be available (e.g _python_, _python2_, _python 3.7_, _python.exe_), pick the one you think may be from the Ananconda version you just installed and confirm this with the _which_ or _whereis_ commands, for example:
+To make sure the paths are fully actualized, we recommend to close the current terminal. Then, open a fresh terminal, type `python` and hit the TAB key. If multiple options are be available (e.g _python_, _python2_, _python 3.7_, _python.exe_), pick the one you think may be from the Ananconda version you just installed and confirm this with the _which_ command, for example:
 
 
-`python3 --version`    (`python3.exe --version` in Windows)
-`which python3`        (`which.exe` in Windows)
+`python3 --version`    (`python3.exe --version` in Cygwin/Windows)
+`which python3`        (`which python.exe` in Cygwin/Windows)
 
-We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_.  Then type `pip` and hit the TAB key to see what the options are and find the version of _pip_ with a location that matches those of the python executable with  ```whereis pip ``` or ```which pip3 ```...
+We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_.  Then type `pip` and hit the TAB key to see what the options are and find the version of _pip_ with a location that matches those of the python executable with or ```which pip3 ```...
 If  `which python3` or `whereis python3` points to your anaconda distribution (e.g _/Users/username/anaconda3/bin/python3_), you are set, if not, proceed with using the full paths, e.g
 `/Users/username/anaconda3/bin/python3` instead of `python3` or `/Users/username/anaconda3/bin/pip` instead of `pip` to be safe.
 
