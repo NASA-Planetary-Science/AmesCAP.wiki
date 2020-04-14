@@ -301,7 +301,7 @@ units_txt   = f_average_pstd.variables['temp'].units
 print('The data dimensions are Nt,Nz,Ny,Nx=',Nt,Nz,Ny,Nx)
 # Read the pressure, time, and the temperature for an equatorial cross section
 pstd       = f_average_pstd.variables['pstd'][:]   
-areo       = f_average_pstd.variables['areo'][0] #solar longitude for
+areo       = f_average_pstd.variables['areo'][0] #solar longitude for the 1st timestep
 temp       = f_average_pstd.variables['temp'][0,:,18,:] #time, press, lat, lon
 f_average_pstd.close()
 
