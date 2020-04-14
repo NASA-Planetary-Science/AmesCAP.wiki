@@ -17,11 +17,18 @@ The dependencies for the analysis pipeline are the following:
 chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh   
 ./Anaconda3-2020.02-MacOSX-x86_64.sh
 ```
-Read (ENTER) and accept (yes) the terms. Take note of the location for the installation directory. You can use the default location or change it if you would like, for example _/Users/username/anaconda3_ works well. We will also need the following Python packages:
+Read (ENTER) and accept (yes) the terms. Take note of the location for the installation directory. You can use the default location or change it if you would like, for example _/Users/username/anaconda3_ works well. 
+
+We will also need the following **Python packages**:
 * numpy (array operations)
 * matplotlib (plotting library)
 * netCDF4 Python (handling of netcdf files)
 * requests (for downloading data from the MCMC Portal)
+
+Optionally, you can install:
+* ghostscript which will allow the analysis pipeline to generate multiple figures as a single pdf file. Type 
+`gs -version ` to see if Ghostscript is already available on your system. If it is not, you can installing from this page: [https://www.ghostscript.com/download.html](https://www.ghostscript.com/download.html) or decide to use png images instead.
+
 
 Before we proceed with the installation of new modules, it is important to verify that you using the versions of Python and _pip_ that you are intending to (_pip_ is the Python package manager), and not old versions than may be sitting on your system (e.g. an old _python2_ or _pip_ executables located in _/usr/local/bin/pip_ ...)
 
@@ -233,7 +240,7 @@ When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for d
 
 After making edits, feed the template back to _MarsPlot_ with: 
 
-`MarsPlot.py Custom.in`
+`MarsPlot.py Custom.in`        (`MarsPlot.py Custom.in -o png` if you are not using ghostscript)  
 
 ```
 [----------]  0 % (2D_lon_lat :fixed.zsurf)
@@ -243,7 +250,7 @@ After making edits, feed the template back to _MarsPlot_ with:
 
 By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behavior (when debugging), use the   **--debug**. 
 
-A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with `open Diagnostic.pdf` (`evince Diagnostic.pdf` on Linux)
+A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with `open Diagnostic.pdf` (`evince Diagnostic.pdf` on Linux). If you have used the `--output png` formatting option, the images will be located in _plots/_ in the current directory. 
 
 You can try to add a new figure by editing any of `<<<| Plot ... = True |>>>` block or making a copy of it (copy/paste). `HOLD ON[...]HOLD OFF` is used to put multiple figures on a same page.  For example, to compute the  zonally-averaged (`Lon +/-180 = all`) and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd), we use:
  
