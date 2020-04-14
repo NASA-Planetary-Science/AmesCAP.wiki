@@ -57,11 +57,12 @@ We will create a virtual environment for the Ames analysis pipeline which shares
 
 Now activate the virtual environment with:
 
-`source amesGCM3/bin/activate`     (if you are using **bash** )
+`source amesGCM3/bin/activate`      (if you are using **bash** )
 
 `source amesGCM3/bin/activate.csh`  (if you are using **csh/tcsh** )
 
-For Windows users using **Cygwin**, the directory structure may be _../anaconda3/**Scripts**/activate_
+`source amesGCM3/Scripts/activate`   (Cygwin/Windows user using **bash** )
+
 
 You may notice that your prompt change from _username>_ to _**(amesGCM3)**username>_ which indicates that you are INSIDE the virtual environment, even when navigating to different directory on your machine.  
 
