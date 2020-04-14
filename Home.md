@@ -271,7 +271,7 @@ By default MarsPlot will handle errors by itself (e.g missing data) and reports 
 
 A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be opened with a pdf viewer (`open Diagnostic.pdf` on MacOS, `evince Diagnostic.pdf` on Linux). If you have used the `--output png` formatting option, the images will be located in _plots/_ in the current directory. 
 
-You can try to add a new figure by editing any of `<<<| Plot ... = True |>>>` block or by making a copy/paste of the entire block. `HOLD ON[...]HOLD OFF` is used to put multiple figures on a same page.  For example, to compute the  zonally-averaged (`Lon +/-180 = all`) and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd), we use:
+You can try to add a new figure by making a copy/paste of any of the entire `<<<| Plot ... = True |>>>` blocks below the `HOLD ON[...]HOLD OFF` statement, which is used to put multiple figures on a same page.  For example, to compute the  zonally-averaged (`Lon +/-180 = all`) and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd), we use:
  
 ```
 <<<<<<<<<<<<<<| Plot 2D lat X press = True |>>>>>>>>>>>>>
