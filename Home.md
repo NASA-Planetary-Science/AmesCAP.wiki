@@ -250,7 +250,7 @@ After making edits, feed the template back to _MarsPlot_ with:
 
 By default MarsPlot will handle errors by itself (e.g missing data) and reports them after completion both in  the terminal, and in the pdf. To by-pass this behavior (when debugging), use the   **--debug**. 
 
-A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with `open Diagnostic.pdf` (`evince Diagnostic.pdf` on Linux). If you have used the `--output png` formatting option, the images will be located in _plots/_ in the current directory. 
+A file _Diagnostic.pdf_ will be generated in the current directory with the requested plots which can be open with a pdf viewer (e.g: `open Diagnostic.pdf` on MacOS, or `evince Diagnostic.pdf` on Linux). If you have used the `--output png` formatting option, the images will be located in _plots/_ in the current directory. 
 
 You can try to add a new figure by editing any of `<<<| Plot ... = True |>>>` block or by making a copy/paste of the entire block. `HOLD ON[...]HOLD OFF` is used to put multiple figures on a same page.  For example, to compute the  zonally-averaged (`Lon +/-180 = all`) and time-average of the first 10 degree of solar longitude (`Ls 0-360 = 0.,10`) for dust field (dst_mass) from the interpolated file (atmos_average_pstd), we use:
  
@@ -270,7 +270,7 @@ Note that we also decided to change the color map and adjust the axis with the `
 
 # Moving forward with your own analysis
 
-You can customize your own plots using the programming language of your choice. Here is a script to get you started in Python. Unless you have installed python-netCDF4 and the analysis pipeline on top of your main distribution, the script has to be be run from **inside** the virtual environment in order to access the _netCDF4_ and _amesgcm_ packages)  Copy-paste the following inside a script named _demo.py_ and run:
+You can customize your own plots using the programming language of your choice. Here is a script to get you started in Python. Unless you have installed python-netCDF4 and the analysis pipeline on top of your main distribution, the script has to be be run from **inside** the virtual environment in order to access the _netCDF4_ and _amesgcm_ packages). Copy-paste the following inside a script named _demo.py_ and run:
 
 `python  demo.py`
 
