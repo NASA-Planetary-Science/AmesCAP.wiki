@@ -34,8 +34,7 @@ and verify that _'Ananconda'_ or _'anaconda'_ shows up somewhere in the search p
 From that new terminal, type `python` and hit the TAB key. If multiple options are be available (e.g _python_, _python2_, _python 3.7_, _python.exe_), pick the one you think may be from the Ananconda version you just installed and confirm this with the _which_ or _whereis_ commands, for example:
 
 ```
-python --version 
-whereis python3
+`python3 --version`  `python3.exe --version` in Windows`
 which python.exe
 ```
 
