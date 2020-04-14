@@ -7,17 +7,24 @@ The analysis pipeline is entirely written in pure Python, which is an intuitive 
 * B. You have experience with Python but not with managing packages, or are new to Python: To ensure that there is no conflict with other Python versions that may be on your system, we will install a fresh Python distribution **locally** (this does not require admin permission). Additionally, we will install the analysis pipeline in a self-contained _virtual environment_  which is basically a standalone copy of your entire distribution, minus the 'core' code that is shared with the main python distribution.  This will allow you to use your fresh Python installation for other projects (including installing or upgrading packages) without the risk of altering the analysis pipeline. It will also be safe to alter (or even completely delete) that virtual environment without breaking the main distribution.
 ##  Requirements
 
-The dependencies for the analysis pipeline are the following:
 
-* **Python 3**: It you are already a Python user, you can install the Ames analysis pipeline on top of you current installation. For new users, we recommend to use the latest version of the Anaconda Python distribution available [here](https://www.anaconda.com/distribution/#download-section), as it already ships with important math and plotting packages (e.g _numpy_, _matplotlib_) pre-compiled. In MacOS and Linux, you can install a fresh Python3  **locally** from a terminal with:
+* **Python 3**: It you are already a Python user, you can install the Ames analysis pipeline on top of you current installation. For new users, we recommend to use the latest version of the Anaconda Python distribution available [here](https://www.anaconda.com/distribution/#download-section), as it already ships with important math and plotting packages (e.g _numpy_, _matplotlib_) pre-compiled. 
 
-```
-chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh   
-./Anaconda3-2020.02-MacOSX-x86_64.sh
-```
+> In MacOS and Linux, you can install a fresh Python3  **locally** from a terminal with:
+
+`chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh` (this make the .sh file executable)
+`./Anaconda3-2020.02-MacOSX-x86_64.sh`          (this runs the executable)
+
 Read (ENTER) and accept (yes) the terms. Take note of the location for the installation directory. You can use the default location or change it if you would like, for example _/Users/username/anaconda3_ works well. 
 
-We will also need the following **Python packages**:
+> In Windows, we recommend installing the pipeline under a Linux-type environment using [Cygwin](https://www.cygwin.com/), so we can use command line tools. Simply download the _Windows_ version on the [Anaconda website](https://www.anaconda.com/distribution/#download-section) and follow the instructions from the installation GUI.
+
+When asked about the installation location, make sure you install Python under your emulated-Linux home _/home/username_ and **not** on the default location _/cygdrive/c/Users/username/anaconda3_. From the installation GUI, the path you want to select is something like:
+
+`C:/Program Files/cygwin64/home/username/anaconda3`
+We also make sure to check YES  for _Add Anaconda to my PATH environment variable_
+
+The analysis pipeline are the following also need the following **Python packages**:
 * **numpy** (array operations)
 * **matplotlib** (plotting library)
 * **netCDF4 Python** (handling of netcdf files)
