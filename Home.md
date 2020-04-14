@@ -257,7 +257,7 @@ In order to access data in a specific file  _MarsPlot_ uses the `XXXXX.fileN.var
 
 When dimensions are omitted with `None`, _MarsPlot_ makes educated guesses for data selection (e.g, if no layer is requested, use the surface layer etc...) and will tell you exactly how the data is being processed both in the default title for the figures, and in the terminal output.  Instructions for additional features are listed at the beginning of _Custom.in_ :  Note the use of the brackets "**[ ]**" for variable operations,  "**{ }**" to overwrite the default dimensions, and  the possibility of adding another simulation to the **<<<<< Simulations >>>>>** block for comparison purposes.
 
-After making edits, feed the template back to _MarsPlot_ with: 
+After inspecting the file, feed the template back to _MarsPlot_ with: 
 
 `MarsPlot.py Custom.in`        (`MarsPlot.py Custom.in -o png` if you are not using ghostscript)  
 
