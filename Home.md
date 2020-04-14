@@ -53,7 +53,7 @@ We are looking for a python executable that looks like it was installed with Ana
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
 
-`python3 -m venv --system-site-packages amesGCM3` (Remember to use FULL path to python if needed)
+`python3 -m venv --system-site-packages amesGCM3` (use FULL path to python if needed)
 
 Now activate the virtual environment with:
 
