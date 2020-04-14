@@ -11,7 +11,7 @@ The analysis pipeline is entirely written in pure Python, which is an intuitive 
 
 The dependencies for the analysis pipeline are the following:
 
-* Python 3: It you are already a Python user, you can install the Ames analysis pipeline on top of you current installation. For new users, we recommend to use the latest version of the Anaconda Python distribution available [here](https://www.anaconda.com/distribution/#download-section), as it already ships with important math and plotting packages (e.g _numpy_, _matplotlib_) pre-compiled. In MacOS and Linux, you can install a fresh Python3  **locally** from a terminal with:
+* **Python 3**: It you are already a Python user, you can install the Ames analysis pipeline on top of you current installation. For new users, we recommend to use the latest version of the Anaconda Python distribution available [here](https://www.anaconda.com/distribution/#download-section), as it already ships with important math and plotting packages (e.g _numpy_, _matplotlib_) pre-compiled. In MacOS and Linux, you can install a fresh Python3  **locally** from a terminal with:
 
 ```
 chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh   
@@ -20,13 +20,13 @@ chmod +x Anaconda3-2020.02-MacOSX-x86_64.sh
 Read (ENTER) and accept (yes) the terms. Take note of the location for the installation directory. You can use the default location or change it if you would like, for example _/Users/username/anaconda3_ works well. 
 
 We will also need the following **Python packages**:
-* numpy (array operations)
-* matplotlib (plotting library)
-* netCDF4 Python (handling of netcdf files)
-* requests (for downloading data from the MCMC Portal)
+* **numpy** (array operations)
+* **matplotlib** (plotting library)
+* **netCDF4 Python** (handling of netcdf files)
+* **requests** (for downloading data from the MCMC Portal)
 
 Optionally, you can install:
-* ghostscript which will allow the analysis pipeline to generate multiple figures as a single pdf file. Type 
+* **ghostscript** which will allow the analysis pipeline to generate multiple figures as a single pdf file. Type 
 `gs -version ` to see if Ghostscript is already available on your system. If it is not, you can installing from this page: [https://www.ghostscript.com/download.html](https://www.ghostscript.com/download.html) or decide to use png images instead.
 
 
