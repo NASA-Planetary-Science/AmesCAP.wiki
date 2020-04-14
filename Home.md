@@ -50,10 +50,27 @@ We are looking for a python executable that looks like it was installed with Ana
 
 
 ## Creation of a virtual environment:
-We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
+We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from. From a terminal run:
 
+`python3 -m venv --system-site-packages amesGCM3` (use FULL PATH to python if needed)
 
-`python3 -m venv --system-site-packages amesGCM3` (use FULL path to python if needed)
+Here is what just happened : 
+
+```
+anaconda3                  amesGCM3/
+├── bin                    ├── bin
+│   ├── pip       (copy)   │    ├── pip
+│   └── python3    >>>>    │    ├──python3
+└── lib                    │    ├── activate
+                           │    ├── activate.csh
+                           │    └── deactivate
+                           └── lib             
+                        
+  MAIN ENVIRONMENT           VIRTUAL ENVIRONMENT
+(Leave untouched for)       (OK to mess around, will vanish 
+this particular project)     everytime we run 'deactivate')
+
+```
 
 Now activate the virtual environment with:
 
@@ -70,14 +87,6 @@ After entering the virtual environment, we can verify that ```which python ``` a
 
 ## Installing the pipeline:
 From **inside** the virtual environment, run: 
-
-The Ames Analysis Pipeline will automatically install required packages in a self-contained **virtual environment** but if you prefer to permanently install packages like [netCDF4](https://unidata.github.io/netcdf4-python/netCDF4/index.html) for your own coding projects, it is easy to do: 
-If `which pip`  points to _/Users/username/anaconda3/bin/pip_ , use:
-If `which pip` points to somewhere else (e.g. an old python2 pip executable in _/usr/local/bin/pip_), use the full path: `/Users/username/anaconda3/bin/pip install netCDF4`
-`pip install netCDF4`. 
-
-
-
 
 `pip install git+https://github.com/alex-kling/amesgcm.git`
 
