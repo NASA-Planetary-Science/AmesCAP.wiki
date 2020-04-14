@@ -44,7 +44,7 @@ To make sure the paths are fully actualized, we recommend to close the current t
 
 `which python3`        (`which python.exe` in Cygwin/Windows)
 
-We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_ (MacOS/Linux)  or _/username/anaconda3/python.exe_ (Cygwin/Windows)   If `which python3` or `which python.exe` already points to one of those locations, you are good to go. If  `which` returns  to something else (e.g. _/usr/local/bin/python_) proceed with the FULL paths to the Anaconda-Python, e.g
+We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_ (MacOS/Linux)  or _/username/anaconda3/python.exe_ (Cygwin/Windows)   If `which python3` or `which python.exe` already points to one of those locations, you are good to go. If  `which` points  to some other location (e.g. _/usr/local/bin/python_) proceed with the FULL paths to the Anaconda-Python, e.g.
 
 `/Users/username/anaconda3/bin/python3` instead of `python3` (Linux/MacOS) or `/Users/username/anaconda3/python.exe` instead of `python.exe` (Cygwin/Windows)
 
@@ -140,7 +140,10 @@ Check the documentation for any of the executable with:
 
 If no executable show up, consider using full paths, e.g. `~/amesGCM3/bin/MarsPlot.py -h` and add your own aliases:
 
-`alias MarsPlot.py /Users/akling/amesGCM3_bash/bin/MarsPlot.py`
+`alias MarsPlot.py='/username/amesGCM3/bin/MarsPlot.py'` (in bash)
+
+`alias MarsPlot.py /username/amesGCM3/bin/MarsPlot.py`    (in csh)
+ 
 
 After you are done with your work, you can exit the analysis pipeline with:
 
