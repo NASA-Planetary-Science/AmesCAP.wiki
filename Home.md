@@ -198,7 +198,7 @@ MarsPlot.py -i 00000.fixed.nc
 Moving forward with the postprocessing pipeline, it is the user's choice to proceed with individual sets of files (00000, 00010, and 00020 files in our example), or merge those files together into one. 
 All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input, and keeping separate files can be strategic when computer memory is limited (the **daily** files remain 280MB each and there are 67 of those in one Mars year).
 
-Since we are working with 5 days average, which are relatively small, we can use the **--combine** option of _MarsFiles_ to merge them together:
+Since working with 5 days average involve relatively small files, we can use the **--combine** option of _MarsFiles_ to merge them together along the '_time_' dimension:
 
 ```
 MarsFiles.py *atmos_average.nc -c
