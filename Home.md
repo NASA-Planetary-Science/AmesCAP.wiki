@@ -139,7 +139,7 @@ Add `alias MarsPlot.py /username/amesGCM3/bin/MarsPlot.py` to your _~/.cshrc_ (i
 
 ***
 
-Check the documentation for any of the executable with the `--help` option:
+Check the documentation for any of the executables with the `--help` option:
 
 `Mars***.py --help` (e.g. `MarsPlot.py -h` for short)
 
