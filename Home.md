@@ -37,30 +37,22 @@ Optionally, you can install:
 * **ghostscript** which will allow the analysis pipeline to generate multiple figures as a single pdf file. Type 
 `gs -version ` to see if Ghostscript is already available on your system. If it is not, you can installing from this page: [https://www.ghostscript.com/download.html](https://www.ghostscript.com/download.html) or decide to use png images instead.
 
-
-Before we proceed with the installation of new modules, it is important to verify that you using the versions of Python and _pip_ that you are intending to (_pip_ is the Python package manager), and not old versions than may be sitting on your system (e.g. an old _python2_ or _pip_ executables located in _/usr/local/bin/pip_ ...)
-
-To make sure the paths are fully actualized, we recommend to close the current terminal. Then, open a fresh terminal, type `python` and hit the TAB key. If multiple options are be available (e.g _python_, _python2_, _python 3.7_, _python.exe_), pick the one you think may be from the Ananconda version you just installed and confirm this with the _which_ command, for example:
+To make sure the paths are fully actualized, we recommend to close the current terminal. Then, open a fresh terminal, type `python` and hit the TAB key. If multiple options are be available (e.g. _python_, _python2_, _python 3.7_, _python.exe_), this means that you have other versions of Python sitting on your system (e.g. an old _python2_  executable located in _/usr/local/bin/python_ ...). The same holds true for the `pip command` (e.g. old  _pip_, _pip3_, _pip.exe_). Pick the one you think may be from the Anaconda version you just installed and confirm this with the _which_ command, for example:
 
 
-`python3 --version`    (`python3.exe --version` in Cygwin/Windows)
+`python3 --version`    (`python.exe --version` in Cygwin/Windows)
 `which python3`        (`which python.exe` in Cygwin/Windows)
 
-We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_.  Then type `pip` and hit the TAB key to see what the options are and find the version of _pip_ with a location that matches those of the python executable with or ```which pip3 ```...
-If  `which python3` or `whereis python3` points to your anaconda distribution (e.g _/Users/username/anaconda3/bin/python3_), you are set, if not, proceed with using the full paths, e.g
-`/Users/username/anaconda3/bin/python3` instead of `python3` or `/Users/username/anaconda3/bin/pip` instead of `pip` to be safe.
+We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_ (MacOS/Linux)  or _/username/anaconda3/python.exe_ (Cygwin/Windows)   If `which python3` or `which python.exe` already points to one of those locations, you are good to go. If  `which` returns  to something else, proceed with the full paths to the Anaconda-Python, e.g
 
-**TODO Cygwin/Windows: **
+`/Users/username/anaconda3/bin/python3` instead of `python3` (Linux/MacOS) or `/Users/username/anaconda3/python.exe` instead of `python.exe` (Cygwin/Windows)
 
-If you have issue locating  `python` or  `python.exe`, you can check your current PATH with `echo $PATH`  and verify that _'Ananconda'_ or _'anaconda'_ shows up somewhere in the search path, (e.g _/Users/username/anaconda3/bin_)
-
-`find / -iname 'conda' `
 
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
 
-`python3 -m venv --system-site-packages amesGCM3` 
+`python3 -m venv --system-site-packages amesGCM3` (Remember to use full paths if needed)
 
 Now activate the virtual environment with:
 
@@ -70,7 +62,7 @@ Now activate the virtual environment with:
 
 For Windows users using **Cygwin**, the directory structure may be _../anaconda3/**Scripts**/activate_
 
-You may notice that your prompt change from _username>_ to _**(amesGCM3)**username>_ which indicates that you are INSIDE the virtual environment, even when navigation to different directory on your machine.  
+You may notice that your prompt change from _username>_ to _**(amesGCM3)**username>_ which indicates that you are INSIDE the virtual environment, even when navigating to different directory on your machine.  
 
 After entering the virtual environment, we can verify that ```which python ``` and ```which pip ``` unambiguously point to _amesGCM3/bin/python3_ and _amesGCM3/bin/pip_ so there is no need use the full paths.
 
