@@ -117,11 +117,17 @@ amesGCM3/
 
 Every time you want to use the analysis pipeline from a new terminal session, simply run:
 
-`source amesGCM3/bin/activate`            (`source amesGCM3/bin/activate.csh` in **csh/tcsh**)
+`source amesGCM3/bin/activate`    (`source amesGCM3/bin/activate.csh` in **csh/tcsh**)
 
-You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. Check the documentation for any of the executable with:
+You can check that the tools are installed properly by typing `Mars` and hit the **TAB** key. 
 
-`Mars***.py --help` (or `Mars***.py -h` for short)
+Check the documentation for any of the executable with:
+
+`Mars***.py --help` (e.g. `MarsPlot.py -h` for short)
+
+If no executable show up, consider using full paths, e.g. `~/amesGCM3/bin/MarsPlot.py -h` and add your own aliases:
+
+`alias MarsPlot.py /Users/akling/amesGCM3_bash/bin/MarsPlot.py`
 
 After you are done with your work, you can exit the analysis pipeline with:
 
