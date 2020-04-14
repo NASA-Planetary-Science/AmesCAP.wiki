@@ -41,9 +41,10 @@ To make sure the paths are fully actualized, we recommend to close the current t
 
 
 `python3 --version`    (`python.exe --version` in Cygwin/Windows)
+
 `which python3`        (`which python.exe` in Cygwin/Windows)
 
-We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_ (MacOS/Linux)  or _/username/anaconda3/python.exe_ (Cygwin/Windows)   If `which python3` or `which python.exe` already points to one of those locations, you are good to go. If  `which` returns  to something else, proceed with the full paths to the Anaconda-Python, e.g
+We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_ (MacOS/Linux)  or _/username/anaconda3/python.exe_ (Cygwin/Windows)   If `which python3` or `which python.exe` already points to one of those locations, you are good to go. If  `which` returns  to something else (e.g. _/usr/local/bin/python_) proceed with the FULL paths to the Anaconda-Python, e.g
 
 `/Users/username/anaconda3/bin/python3` instead of `python3` (Linux/MacOS) or `/Users/username/anaconda3/python.exe` instead of `python.exe` (Cygwin/Windows)
 
@@ -52,7 +53,7 @@ We are looking for a python executable that looks like it was installed with Ana
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
 
 
-`python3 -m venv --system-site-packages amesGCM3` (Remember to use full paths if needed)
+`python3 -m venv --system-site-packages amesGCM3` (Remember to use FULL path to python if needed)
 
 Now activate the virtual environment with:
 
