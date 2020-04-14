@@ -324,7 +324,7 @@ areo       = f_average_pstd.variables['areo'][0] #solar longitude for the 1st ti
 temp       = f_average_pstd.variables['temp'][0,:,18,:] #time, press, lat, lon
 f_average_pstd.close()
 
- #get the latitude of the cross section. 
+# Get the latitude of the cross section. 
 lat_cross=lat[18]
 
 # Example of accessing  functions from the Ames Pipeline if we wanted to plot 
