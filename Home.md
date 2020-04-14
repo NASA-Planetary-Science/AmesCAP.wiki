@@ -25,23 +25,21 @@ Read (ENTER) and accept (yes) the terms. Take note of the location for the insta
 
 Before we proceed with the installation of new modules, it is important to verify that you using the versions of Python and _pip_ that you are intending to (_pip_ is the Python package manager), and not old versions than may be sitting on your system (e.g. an old _python2_ or _pip_ executables located in _/usr/local/bin/pip_ ...)
 
-To make sure the paths are fully actualized, we recommend to close the current terminal. Then, open a fresh terminal tab and run:  
+To make sure the paths are fully actualized, we recommend to close the current terminal. Then, open a fresh terminal, type `python` and hit the TAB key. If multiple options are be available (e.g _python_, _python2_, _python 3.7_, _python.exe_), pick the one you think may be from the Ananconda version you just installed and confirm this with the _which_ or _whereis_ commands, for example:
 
-`echo $PATH` 
 
-and verify that _'Ananconda'_ or _'anaconda'_ shows up somewhere in the search path, (e.g _/Users/username/anaconda3/bin_)
-
-From that new terminal, type `python` and hit the TAB key. If multiple options are be available (e.g _python_, _python2_, _python 3.7_, _python.exe_), pick the one you think may be from the Ananconda version you just installed and confirm this with the _which_ or _whereis_ commands, for example:
-
-```
-`python3 --version`  `python3.exe --version` in Windows`
-which python.exe
-```
+`python3 --version`    (`python3.exe --version` in Windows)
+`which python3`        (`which.exe` in Windows)
 
 We are looking for a python executable that looks like it was installed with Anaconda, like _/username/anaconda3/bin/python3_.  Then type `pip` and hit the TAB key to see what the options are and find the version of _pip_ with a location that matches those of the python executable with  ```whereis pip ``` or ```which pip3 ```...
 If  `which python3` or `whereis python3` points to your anaconda distribution (e.g _/Users/username/anaconda3/bin/python3_), you are set, if not, proceed with using the full paths, e.g
 `/Users/username/anaconda3/bin/python3` instead of `python3` or `/Users/username/anaconda3/bin/pip` instead of `pip` to be safe.
 
+**TODO Cygwin/Windows: **
+
+If you have issue locating  `python` or  `python.exe`, you can check your current PATH with `echo $PATH`  and verify that _'Ananconda'_ or _'anaconda'_ shows up somewhere in the search path, (e.g _/Users/username/anaconda3/bin_)
+
+`find / -iname 'conda' `
 
 ## Creation of a virtual environment:
 We will create a virtual environment for the Ames analysis pipeline which shares the same Python core but branches out with its own packages. We will call it  _amesGCM3_ to remind ourselves that it shares the same structure that the core python3 it is derived from (e.g. _amesGCM3/bin_ _amesGCM3/lib_ will have the same structure as _~/anaconda3/bin_ ,  _~/anaconda3/lib_) From a terminal run:
@@ -172,7 +170,7 @@ MarsPlot.py -i 00000.atmos_average.nc
 MarsPlot.py -i 00000.fixed.nc
 ```
 Moving forward with the postprocessing pipeline, it is the user's choice to proceed with individual sets of files (00000, 00010, and 00020 files in our example), or merge those files together into one. 
-All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input, and keeping separate files can be strategic when memory computer memory is limited (the **daily** files remain 280MB each and there are 67 of those in one Mars year).
+All the utilities from the analysis pipeline (including the plotting routine) accept a **list** of files as input, and keeping separate files can be strategic when computer memory is limited (the **daily** files remain 280MB each and there are 67 of those in one Mars year).
 
 Since we are working with 5 days average, which are relatively small, we can use the **--combine** option of _MarsFiles_ to merge them together:
 
