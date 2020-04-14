@@ -334,7 +334,7 @@ from amesgcm.FV3_utils import lon180_to_360,shiftgrid_180_to_360
 lon360=lon180_to_360(lon)
 temp360=shiftgrid_180_to_360(lon,temp) 
 
-# Define contour for plotting
+# Define some contours for plotting
 conts= np.linspace(150,250,32)
 
 #Create a figure with the data 
