@@ -105,6 +105,7 @@ amesGCM3/
 │   ├── MarsVars.py
 │   ├── activate
 │   ├── activate.csh
+│   ├── deactivate
 │   ├── pip
 │   └── python3
 ├── lib
